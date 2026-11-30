@@ -7,15 +7,15 @@
 <title>जन सहायक — Jan Sahayak</title>
 <style>
 :root{--ink:#121212;--paper:#FFFDF8;--line:#C9BFB4;--red:#B3261E;--brand:#A8381F;
- --brandsoft:#F6E7E2;--ok:#1B5E20;--blue:#0B4F94;--ink2:#4A4A4A;--gold:#8A6D1F;--teal:#00695C}
+ --brandsoft:#F6E7E2;--ok:#1B5E20;--blue:#0B4F94;--ink2:#4A4A4A;--gold:#6B5416;--teal:#00695C}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;background:#15151F;
  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 14px 44px}
 .pagehead{text-align:center;color:#fff;max-width:660px;margin-bottom:16px}
 .pagehead h1{font-size:21px;font-weight:800;margin-bottom:5px}
-.pagehead p{font-size:12px;color:rgba(255,255,255,.62);line-height:1.7}
+.pagehead p{font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.7}
 .tag{display:inline-block;background:rgba(168,56,31,.25);border:1px solid rgba(168,56,31,.6);color:#E8A092;
- border-radius:20px;padding:3px 12px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:9px}
+ border-radius:20px;padding:3px 12px;font-size:13.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:9px}
 .layout{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
 .phone{width:390px;height:812px;background:#000;border-radius:44px;padding:11px;position:relative;flex-shrink:0;
  box-shadow:0 0 0 2px #2d2d3d,0 26px 72px rgba(0,0,0,.75)}
@@ -41,13 +41,13 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .body.scroll{overflow-y:auto}.body.scroll::-webkit-scrollbar{width:0}
 .dock{flex-shrink:0;display:flex;gap:9px;padding:8px 12px 12px;background:var(--paper);border-top:2px solid var(--line)}
 .dockmic{flex:1;display:flex;align-items:center;justify-content:center;gap:11px;background:var(--brand);
- border:3px solid #7D2715;border-radius:18px;padding:13px 10px;cursor:pointer;font-family:inherit;color:#fff}
+ border:3px solid #7D2715;border-radius:18px;padding:13px 10px;min-height:64px;cursor:pointer;font-family:inherit;color:#fff}
 .dockmic:active{transform:scale(.97)}
 .dockmic span{font-size:18px;font-weight:800}
 .dockemg{width:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
- background:var(--red);border:3px solid #7A1A14;border-radius:18px;padding:10px 6px;cursor:pointer;font-family:inherit;color:#fff}
+ background:var(--red);border:3px solid #7A1A14;border-radius:18px;padding:10px 6px;min-height:64px;cursor:pointer;font-family:inherit;color:#fff}
 .dockemg:active{transform:scale(.97)}
-.dockemg b{font-size:17px;font-weight:800;line-height:1}.dockemg i{font-size:10px;font-style:normal;opacity:.9;font-weight:700}
+.dockemg b{font-size:17px;font-weight:800;line-height:1}.dockemg i{font-size:13.5px;font-style:normal;opacity:.9;font-weight:700}
 .choice{width:100%;background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:15px 14px;display:flex;
  align-items:center;gap:14px;cursor:pointer;font-family:inherit;text-align:left;margin-bottom:11px;min-height:100px;transition:transform .1s}
 .choice:active{transform:scale(.975)}
@@ -57,7 +57,7 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .choice.sm .cicon{width:44px;height:44px}
 .choice .cmain{font-size:20px;font-weight:800;line-height:1.32;display:block}
 .choice.sm .cmain{font-size:17px}
-.choice .csub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.5;font-weight:600;display:block}
+.choice .csub{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.5;font-weight:600;display:block}
 .choice.hot{background:#FDF0EE;border-color:var(--brand)}.choice.hot .cmain{color:var(--brand)}
 .choice .badge{background:var(--red);color:#fff;border-radius:50%;min-width:30px;height:30px;display:flex;
  align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0;margin-left:auto}
@@ -69,8 +69,8 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .bub{max-width:88%;padding:12px 14px;border-radius:16px;font-size:16px;line-height:1.65;font-weight:600}
 .bub.me{align-self:flex-end;background:var(--brandsoft);border:2px solid var(--brand);border-bottom-right-radius:5px}
 .bub.app{align-self:flex-start;background:#fff;border:2px solid var(--ink);border-bottom-left-radius:5px}
-.bub.sys{align-self:center;background:#FFF4E0;border:2px dashed var(--gold);color:var(--gold);font-size:13px;text-align:center}
-.bub small{display:block;font-size:11px;font-weight:600;opacity:.65;margin-top:4px}
+.bub.sys{align-self:center;background:#FFF4E0;border:2px dashed var(--gold);color:var(--gold);font-size:14px;text-align:center}
+.bub small{display:block;font-size:14px;font-weight:600;opacity:.65;margin-top:4px}
 .micbig{width:112px;height:112px;border-radius:50%;background:var(--brand);border:6px solid #7D2715;display:flex;
  align-items:center;justify-content:center;cursor:pointer;position:relative;padding:0;transition:transform .12s}
 .micbig:active,.micbig.rec{transform:scale(1.06);background:var(--red);border-color:#6E1710}
@@ -82,11 +82,55 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .wave i{width:5px;background:var(--red);border-radius:3px;animation:w .9s ease-in-out infinite}
 @keyframes w{0%,100%{height:6px}50%{height:24px}}
 .quick{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:2px 0}
-.quick button{padding:8px 12px;border-radius:20px;border:2.5px solid var(--ink);background:#fff;font-size:13.5px;
+.quick button{padding:11px 14px;min-height:48px;border-radius:20px;border:2.5px solid var(--ink);background:#fff;font-size:15px;
  font-weight:700;font-family:inherit;cursor:pointer;color:var(--ink)}
 .quick button:active{background:var(--brandsoft)}
+.fprog{padding:10px 14px 0;flex-shrink:0}
+.fprogbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.fprogbar i{display:block;height:100%;background:var(--brand);border-radius:5px;transition:width .35s}
+.fprogtx{font-size:13.5px;font-weight:800;color:var(--ink2);margin-top:5px;text-align:center}
+.frow{display:flex;gap:10px;padding:7px 0;border-bottom:2px solid var(--line)}
+.frow:last-child{border-bottom:none}
+.fk{font-size:14px;color:var(--ink2);font-weight:700;min-width:118px}
+.fvv{flex:1;font-size:15px;font-weight:800;color:var(--ink)}
+/* ── printable slip. Hidden on screen; the only thing that prints. ── */
+#slipsheet{display:none}
+@media print{
+ /* Only the slip prints. Everything else in the document is hidden, and the
+    shaded header cells are forced to render (browsers drop backgrounds by default). */
+ html,body{background:#fff!important;padding:0!important;margin:0!important;display:block!important;
+  height:auto!important;overflow:visible!important}
+ body>*{display:none!important}
+ #slipsheet{display:block!important;width:100%;margin:0;padding:0;color:#000;
+  font-family:"Noto Sans Devanagari","Nirmala UI",serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #slipsheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ /* keep each block whole rather than letting a table split across pages */
+ .sl-t,.sl-sign,.sl-h{page-break-inside:avoid;break-inside:avoid}
+ .sl-t tr{page-break-inside:avoid;break-inside:avoid}
+ @page{size:A4 portrait;margin:11mm}
+ .sl-h{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
+ .sl-h b{font-size:15.5pt;display:block}
+ .sl-h span{font-size:10pt}
+ .sl-sec{font-size:9.5pt;font-weight:700;background:#eee;padding:2px 6px;margin:6px 0 3px;border:1px solid #000}
+ .sl-t{width:100%;border-collapse:collapse;font-size:9.5pt}
+ .sl-t td{border:1px solid #000;padding:3px 6px;vertical-align:top}
+ .sl-t td.k{width:34%;font-weight:700;background:#fafafa}
+ .sl-box{border:1px solid #000;height:20px;background:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 7mm)}
+ .sl-note{font-size:9pt;font-style:italic;margin-top:2px}
+ .sl-sign{display:flex;gap:8mm;margin-top:7mm}
+ .sl-sign div{flex:1;border-top:1px solid #000;padding-top:3px;font-size:9.5pt;text-align:center}
+ .sl-ph{width:26mm;height:32mm;border:1px solid #000;float:right;font-size:8.5pt;text-align:center;padding-top:16mm}
+ .sl-f{margin-top:5mm;border-top:1px solid #000;padding-top:4px;font-size:8.5pt;text-align:center}
+}
+.hearbar{display:flex;align-items:center;gap:10px;margin:10px 14px 0;padding:11px 13px;
+ background:#FFF4E0;border:3px solid var(--gold);border-radius:14px}
+.hearbar span{flex:1;font-size:14px;font-weight:800;color:#6B5416;line-height:1.4}
+.hearbar button{padding:10px 14px;border-radius:12px;border:3px solid #6B5416;background:#fff;
+ font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;color:#6B5416;min-height:48px}
+.iconbtn.hearon{background:var(--gold);border-color:#6B5416}
 .demotog{margin-top:4px;padding:5px 12px;border-radius:14px;border:2px solid var(--line);background:transparent;
- font-size:11px;font-weight:700;font-family:inherit;color:var(--ink2);cursor:pointer}
+ font-size:14px;font-weight:700;font-family:inherit;color:var(--ink2);cursor:pointer}
 .hd{font-size:22px;font-weight:800;line-height:1.35;margin-bottom:6px}
 .card{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:15px;margin-bottom:11px}
 .card.soft{border-width:2px;border-color:var(--line)}
@@ -111,7 +155,7 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .pinbox{width:56px;height:66px;border:3px solid var(--ink);border-radius:14px;text-align:center;font-size:30px;
  font-weight:800;font-family:inherit;background:#fff;padding:0;color:var(--ink)}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
-.keypad button{padding:15px 0;border-radius:14px;border:3px solid var(--ink);background:#fff;font-size:25px;
+.keypad button{padding:17px 0;min-height:56px;border-radius:14px;border:3px solid var(--ink);background:#fff;font-size:25px;
  font-weight:800;font-family:inherit;cursor:pointer;color:var(--ink)}
 .keypad button:active{background:var(--brandsoft)}.keypad button.wide{font-size:17px}
 .fld{width:100%;border:3px solid var(--line);border-radius:14px;padding:13px;font-size:16px;font-family:inherit;
@@ -137,29 +181,29 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .tlarrow.done{color:var(--ok)}
 .tlbody{flex:1;padding-top:4px;padding-bottom:2px}
 .tllabel{font-size:16px;font-weight:800;line-height:1.35}.tllabel.pend{color:#9A9A9A}
-.tldate{font-size:12px;color:var(--ink2);margin-top:2px;font-weight:700}
+.tldate{font-size:13.5px;color:var(--ink2);margin-top:2px;font-weight:700}
 .pagedots{display:flex;gap:7px;justify-content:center;padding:6px 0 2px;flex-shrink:0}
 .pagedots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .pagedots i.on{background:var(--brand);transform:scale(1.35)}
 .navrow{display:flex;gap:9px;flex-shrink:0;padding:0 12px 6px}
-.navrow button{flex:1;padding:13px;border-radius:15px;border:3px solid var(--ink);background:var(--paper);font-size:17px;
+.navrow button{flex:1;padding:15px;min-height:52px;border-radius:15px;border:3px solid var(--ink);background:var(--paper);font-size:17px;
  font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
 .navrow button.fwd{background:var(--brand);color:#fff;border-color:#7D2715;flex:1.3}
 .navrow button:disabled{opacity:.35}
 .telrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:2px solid var(--line)}
 .telrow:last-child{border-bottom:none}
-.telbtn{padding:10px 15px;border-radius:12px;background:var(--ok);color:#fff;font-size:16px;font-weight:800;
+.telbtn{padding:13px 17px;min-height:48px;display:inline-flex;align-items:center;border-radius:12px;background:var(--ok);color:#fff;font-size:16px;font-weight:800;
  text-decoration:none;white-space:nowrap;border:2.5px solid #0E3D12}
 .pending{display:flex;align-items:center;gap:10px;background:#FFF4E0;border:2.5px solid var(--gold);border-radius:14px;
  padding:11px 13px;margin-bottom:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);animation:bl 1.2s infinite}
 @keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
-.chip{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;margin-bottom:5px}
+.chip{display:inline-block;font-size:14px;font-weight:800;border-radius:6px;padding:3px 8px;margin-bottom:5px}
 .chip.c{background:var(--brandsoft);color:var(--brand)}
 .chip.b{background:#E7EFF8;color:var(--blue)}
 .chip.l{background:#E9F3EA;color:var(--ok)}
 .chip.g{background:#FFF4E0;color:var(--gold)}
-.faq{border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;background:#fff;cursor:pointer}
+.faq{border:2.5px solid var(--line);border-radius:14px;padding:14px;min-height:56px;margin-bottom:9px;background:#fff;cursor:pointer}
 .faq.open{border-color:var(--brand);background:var(--brandsoft)}
 .faqq{font-size:15px;font-weight:800;line-height:1.5}
 .faqa{font-size:14px;line-height:1.75;margin-top:9px;padding-top:9px;border-top:2px solid var(--line);font-weight:600}
@@ -176,11 +220,11 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .side{max-width:330px;color:#fff}
-.side h3{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;color:#E8A092;margin:0 0 10px}
+.side h3{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;color:#E8A092;margin:0 0 10px}
 .side h3.m{margin-top:20px}
 .sitem{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:11px;padding:11px 13px;
- margin-bottom:7px;font-size:11.5px;color:#C8C8C8;line-height:1.7}
-.sitem strong{display:block;color:#fff;font-size:11.5px;margin-bottom:3px}
+ margin-bottom:7px;font-size:14px;color:#C8C8C8;line-height:1.7}
+.sitem strong{display:block;color:#fff;font-size:14px;margin-bottom:3px}
 .sitem em{color:#E8A092;font-style:normal;font-weight:700}
 @media(max-width:880px){.side{display:none}}
 </style>
@@ -246,6 +290,8 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
       government notification.</div>
   </div>
 </div>
+
+<div id="slipsheet" aria-hidden="true"></div>
 
 <script>
 "use strict";
@@ -381,7 +427,11 @@ const REC={stream:null,rec:null,chunks:[],active:false,err:null,
    this.stream.getTracks().forEach(t=>t.stop());this.active=false;this.stream=null;this.rec=null;res(b);};
   try{this.rec.stop();}catch(e){this.active=false;res(null);}});}};
 
-/* ════ CONTENT ════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   DATA — written and checked by Janman lawyers; edit here only.
+   Nothing below is produced by a model. Eligibility is decided by the written
+   rules in SCHEME_RULES, never by inference.
+   ═══════════════════════════════════════════════════════════════════════ */
 const CATS={
  violence:{t:"घर में मार-पीट",chip:"महिला"},
  caste:{t:"जाति के कारण अत्याचार",chip:"SC/ST"},
@@ -564,6 +614,79 @@ const MODULES=[
   q:{q:"शिक्षक बच्चे का शोषण देखे तो रिपोर्ट करना ज़रूरी है?",o:["सिर्फ़ माता-पिता कहें तो","नहीं, मर्ज़ी की बात है","हाँ — धारा 19 में अनिवार्य"],a:2}},
  {id:"m4",t:"SC/ST अत्याचार अधिनियम",body:"मुख्य बातें —\n\n1. आम तौर पर अग्रिम जमानत नहीं — जब तक पहली नज़र में मामला ही न बनता हो (सुप्रीम कोर्ट 2020)\n2. एफ आई आर अनिवार्य\n3. विशेष न्यायालय\n4. राज्य से मुआवज़ा — 85,000 से 8.25 लाख\n5. ज़मीन छीनना भी अत्याचार — धारा 3(1)(f)",
   q:{q:"SC/ST Act के आरोपी को अग्रिम जमानत मिलती है?",o:["हाँ, हमेशा मिल जाती है","आम तौर पर नहीं — जब तक पहली नज़र में मामला ही न बनता हो","पीड़ित की मर्ज़ी से"],a:1}}];
+/* ── Widow pension application ─────────────────────────────────────────
+   No RTPS form was supplied, so field names and order follow the brief.
+   Each carries [verify] RTPS field — check the label and sequence against the
+   printed Samajik Suraksha Pension form before any real filing.
+
+   PRIVACY: Aadhaar and bank account numbers are deliberately NOT collected.
+   She would be speaking them aloud, often in a shared room. We record only
+   whether she holds them; the slip leaves those boxes blank for the counter. */
+const FORM_FIELDS=[
+ {id:"name",      q:"आपका नाम क्या है?",                 rb:"आपका नाम",              type:"text"},   // [verify] RTPS field: आवेदक का नाम
+ {id:"husband",   q:"आपके पति का नाम क्या था?",           rb:"पति का नाम",            type:"text"},   // [verify] RTPS field: पति का नाम
+ {id:"age",       q:"आपकी उमर कितनी है? ठीक-ठीक न पता हो तो अंदाज़ा बता दीजिए।",
+                                                          rb:"आपकी उमर",              type:"age"},    // [verify] RTPS field: आयु
+ {id:"death",     q:"आपके पति को गुज़रे कितना समय हुआ?",   rb:"पति को गुज़रे",         type:"text"},   // [verify] RTPS field: पति की मृत्यु तिथि
+ {id:"village",   q:"आपका गाँव, पंचायत और प्रखंड बताइए।",  rb:"गाँव, पंचायत, प्रखंड",  type:"text"},   // [verify] RTPS field: ग्राम / पंचायत / प्रखंड
+ {id:"district",  q:"ज़िला कौन सा है? पूर्णिया है तो सिर्फ़ हाँ कहिए।",
+                                                          rb:"ज़िला",                 type:"text", dflt:"पूर्णिया"}, // [verify] RTPS field: ज़िला
+ {id:"category",  q:"आपकी जाति श्रेणी क्या है? बताना ज़रूरी नहीं — छोड़ भी सकती हैं।",
+                                                          rb:"श्रेणी",                type:"text", optional:true}, // [verify] RTPS field: जाति श्रेणी
+ {id:"ration",    q:"आपके पास राशन कार्ड है? हाँ या ना।",  rb:"राशन कार्ड",            type:"yesno", follow:{
+    q:"कौन सा कार्ड है? अंत्योदय, लाल, पीला — जो याद हो बताइए। न पता हो तो छोड़िए।",
+    rb:"कार्ड का प्रकार", id:"rationType", optional:true}},                                          // [verify] RTPS field: राशन कार्ड सं.
+ {id:"bank",      q:"आपके अपने नाम से बैंक खाता है? सिर्फ़ हाँ या ना। नंबर मत बताइए।",
+                                                          rb:"अपने नाम से बैंक खाता", type:"yesno"},  // [verify] RTPS field: बैंक खाता (number collected at counter)
+ {id:"aadhaar",   q:"आधार कार्ड है? सिर्फ़ हाँ या ना। नंबर मत बताइए।",
+                                                          rb:"आधार कार्ड",            type:"yesno"},  // [verify] RTPS field: आधार सं. (number collected at counter)
+ {id:"deathcert", q:"पति का मृत्यु प्रमाण पत्र बना है? हाँ या ना।",
+                                                          rb:"मृत्यु प्रमाण पत्र",    type:"yesno"},  // [verify] RTPS field: मृत्यु प्रमाण पत्र
+ {id:"mobile",    q:"मोबाइल नंबर बता सकती हैं? ज़रूरी नहीं — छोड़ भी सकती हैं।",
+                                                          rb:"मोबाइल",                type:"digits", optional:true} // [verify] RTPS field: मोबाइल सं.
+];
+
+/* Rules as data. Every figure needs checking against the current Bihar Social
+   Welfare Department notification — nothing here is inferred. */
+const SCHEME_RULES={
+ state:{
+  id:"state", name:"लक्ष्मीबाई सामाजिक सुरक्षा पेंशन योजना", short:"राज्य पेंशन",
+  minAge:18,                 // widely reported as 18+; [verify] against the SWD notification
+  maxAge:null,               // one source claims an upper limit of 70; others do not. [verify]
+  /* The ceiling is commonly quoted as ₹60,000 a year, but only on scheme-aggregator
+     sites — no official source found. So we say that a limit applies and do not
+     state a figure she might be turned away on. [verify] exact ceiling. */
+  incomeLimit:"परिवार की आय सीमा लागू होती है",
+  /* ₹1,100/month: raised from ₹400, announced by the Chief Minister on 21 June 2025,
+     payable from July 2025, covering widow, old-age and disability pensions.
+     Corroborated across Republic, Oneindia, Free Press Journal, Tribune and
+     NewsOnAir (All India Radio). The gazette notification itself was not located —
+     [verify] the order number and whether the rate still stands. */
+  amount:"₹1,100 हर महीने",
+  needsBPL:false
+ },
+ central:{
+  id:"central", name:"इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना (IGNWPS)", short:"केंद्र पेंशन",
+  minAge:40, maxAge:79,      // NSAP bands: 40–79, then old-age pension. [verify]
+  /* Long-standing NSAP central share: ₹300/month for 40–79, ₹500 for 80+.
+     States top this up, so what reaches her bank is usually the state figure. [verify] */
+  amount:"केंद्र का हिस्सा ₹300 — राज्य की राशि के साथ मिलता है",
+  needsBPL:true              // [verify] how BPL status is evidenced at the counter
+ }
+};
+
+/* What to do about each missing paper. Written, not generated. */
+const MISSING_DOCS={
+ deathcert:{what:"पति का मृत्यु प्रमाण पत्र",
+   how:"पंचायत सचिव या नगर निकाय से बनवाइए। RTPS काउंटर पर भी अर्जी दे सकती हैं। देर हो गई हो तो विलंब शुल्क के साथ भी बनता है।"},
+ bank:{what:"अपने नाम से बैंक खाता",
+   how:"नज़दीकी बैंक या डाकघर में शून्य बैलेंस खाता खुलवाइए। आधार और एक फोटो लगेगा। पेंशन सीधे इसी खाते में आएगी।"},
+ aadhaar:{what:"आधार कार्ड",
+   how:"नज़दीकी आधार केंद्र या CSC पर बनवाइए। पंचायत सचिव जगह बता देंगे।"},
+ ration:{what:"राशन कार्ड",
+   how:"प्रखंड आपूर्ति कार्यालय में अर्जी दीजिए और पावती लीजिए। केंद्र वाली पेंशन के लिए BPL का सबूत माँगा जाता है।"}
+};
+
 const LEVELS=[{min:0,max:4,t:"प्रशिक्षु रक्षक",b:"🌱",c:"#558B2F"},
  {min:5,max:19,t:"फ्रंटलाइन डिफेंडर",b:"🛡️",c:"#00695C"},
  {min:20,max:49,t:"जिला रक्षक",b:"🏆",c:"#E65100"},
@@ -576,8 +699,88 @@ const CASE={stage:4,ref:"JNY-2026-0412",
  docs:[{hi:"आधार कार्ड",have:true},{hi:"शादी का कागज़",have:true},
   {hi:"चोट की तस्वीर",have:true},{hi:"डॉक्टर की रिपोर्ट",have:false}]};
 /* Placeholder names for the public prototype — real fellow names are not published. */
-const FELLOW={Purnia:"सुनीता",Araria:"रुबीना",Katihar:"पूजा",
+const FELLOW={Purnia:"रीना",Araria:"रुबीना",Katihar:"पूजा",
  Bhagalpur:"अंजलि",Kishanganj:"फ़रहाना",Patna:"नेहा"};
+
+
+/* ════ VOICE PARSERS ════
+   Deliberately small and inspectable. Nothing here guesses at meaning beyond
+   the lists below; anything unrecognised is handed back for a human to read. */
+const YES=["हाँ","हां","हा","जी","जी हाँ","जी हां","हाँ जी","हां जी","ठीक है","सही है","बिल्कुल","सही","ठीक"];
+const NO =["ना","नहीं","नही","ना जी","जी नहीं","जी नही","गलत","नहि"];
+function parseYesNo(text){
+ const tk=tokenize(text), f=(text||"").toLowerCase().trim();
+ if(!f) return null;
+ /* NO first: "जी नहीं" contains "जी", which alone means yes */
+ for(const p of NO)  if(f===p||f.startsWith(p+" ")||tk.includes(p)) return false;
+ for(const p of YES) if(f===p||f.startsWith(p+" ")||tk.includes(p)) return true;
+ if(/\bहाँ\b|\bहां\b/.test(f)) return true;
+ if(/नहीं|नही/.test(f)) return false;
+ return null;                       // undecided — ask again rather than assume
+}
+
+/* Hindi number words, enough for an age. Approximations are kept verbatim
+   alongside the number, because "पचास के आसपास" is the honest answer and the
+   counter clerk will want to see it. */
+const NUMWORDS={"शून्य":0,"एक":1,"दो":2,"तीन":3,"चार":4,"पाँच":5,"पांच":5,"छह":6,"छै":6,"सात":7,"आठ":8,"नौ":9,
+ "दस":10,"ग्यारह":11,"बारह":12,"तेरह":13,"चौदह":14,"पंद्रह":15,"सोलह":16,"सत्रह":17,"अठारह":18,"उन्नीस":19,
+ "बीस":20,"पच्चीस":25,"तीस":30,"पैंतीस":35,"चालीस":40,"पैंतालीस":45,"पचास":50,"पचपन":55,"साठ":60,
+ "पैंसठ":65,"सत्तर":70,"पचहत्तर":75,"अस्सी":80,"पचासी":85,"नब्बे":90,"सौ":100};
+function parseAge(text){
+ const raw=(text||"").trim();
+ const d=raw.match(/\d{1,3}/);                       // digits win if present
+ if(d){const n=parseInt(d[0],10); if(n>0&&n<120) return {n,raw};}
+ const tk=tokenize(raw);
+ for(const t of tk){ if(NUMWORDS[t]!==undefined){ const n=NUMWORDS[t];
+   if(n>0&&n<120) return {n,raw}; } }
+ for(const w in NUMWORDS){ if(raw.includes(w)){ const n=NUMWORDS[w];
+   if(n>0&&n<120) return {n,raw}; } }
+ return {n:null,raw};                                // unreadable → defender checks
+}
+function parseDigits(text){
+ const raw=(text||"").trim();
+ let out=(raw.match(/\d/g)||[]).join("");
+ if(out.length<6){ const tk=tokenize(raw); let s2="";
+  for(const t of tk) if(NUMWORDS[t]!==undefined&&NUMWORDS[t]<10) s2+=NUMWORDS[t];
+  if(s2.length>out.length) out=s2; }
+ return {digits:out,raw};
+}
+/* Spoken navigation, available at every question. */
+function parseCommand(text){
+ const f=(text||"").toLowerCase();
+ if(/पीछे|पिछला|वापस/.test(f))         return "back";
+ if(/फिर से|दोबारा|दुबारा|दोहराइए/.test(f)) return "repeat";
+ if(/छोड़|छोड़िए|आगे बढ़|रहने दीजिए/.test(f)) return "skip";
+ return null;
+}
+
+/* ════ ELIGIBILITY — pure function over SCHEME_RULES ════
+   Returns {eligible:[], unsure:bool, reasons:[], missing:[]}.
+   Never returns a flat refusal: anything it cannot decide goes to a defender. */
+function checkEligibility(a){
+ const R=SCHEME_RULES, got=k=>a[k]&&a[k].value, out={eligible:[],reasons:[],missing:[],unsure:false};
+ const age=a.age&&a.age.num;
+
+ if(age==null){ out.unsure=true; out.reasons.push("उमर साफ़ नहीं हो पाई — डिफेंडर दीदी जाँच करेंगी।"); }
+ else {
+  if(age>=R.state.minAge) out.eligible.push(R.state);
+  else { out.unsure=true;
+   out.reasons.push("उमर "+R.state.minAge+" साल से कम लगती है — डिफेंडर दीदी खुद देखेंगी।"); }
+  if(age>=R.central.minAge && age<=R.central.maxAge){
+   if(a.ration&&a.ration.value===true) out.eligible.push(R.central);
+   else { out.unsure=true;
+    out.reasons.push("केंद्र वाली पेंशन के लिए BPL का सबूत चाहिए — राशन कार्ड से जाँच होगी।"); }
+  }
+ }
+ if(!a.husband||!a.husband.value){ out.unsure=true;
+  out.reasons.push("पति का नाम नहीं मिला — डिफेंडर दीदी पूछेंगी।"); }
+
+ ["deathcert","bank","aadhaar","ration"].forEach(k=>{
+  if(a[k]&&a[k].value===false&&MISSING_DOCS[k]) out.missing.push(MISSING_DOCS[k]);
+ });
+ out.ready = out.eligible.length>0 && !out.unsure;
+ return out;
+}
 
 /* ════ INTENTS ════ */
 const INTENTS=[
@@ -585,7 +788,8 @@ const INTENTS=[
   say:"अगर अभी खतरा है तो एक सौ बारह दबाइए।",call:"112"},
 /* widow sits BEFORE pension: on a tie such as "विधवा पेंशन" the first match wins */
  {id:"widow",kw:["विधवा","बेवा","पति नहीं रहे","पति गुज़र","पति की मृत्यु","पति मर गए","सुहाग"],
-  say:"विधवा पेंशन आपका हक़ है। मैं पूरी जानकारी खोल रही हूँ।",go:["schemeOne","widow"],offer:"scheme"},
+  say:"विधवा पेंशन आपका हक़ है। मैं आपकी विधवा पेंशन की अर्जी बोलकर भरवा सकती हूँ। शुरू करें?",
+  go:["schemeOne","widow"],askForm:true},
  {id:"dv",kw:["मार","पीट","हिंसा","पति","ससुराल","दहेज","मारपीट"],
   say:"घर में मार-पीट कानून के खिलाफ है। मैं आपके अधिकार दिखा रही हूँ।",go:["rightOne","dv"],offer:"violence"},
  {id:"fir",kw:["पुलिस","थाना","थाने","रिपोर्ट","दरोगा","एफ आई आर"],
@@ -629,10 +833,16 @@ function matchIntent(x){const f=(x||"").toLowerCase(),tk=tokenize(x);
 /* ════ QUEUE ════ */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 async function submitMatter(o){
- const r={id:uid(),type:o.type||"other",transcript:o.transcript||"",
+ const r={id:uid(),type:o.type||"other",subType:o.subType||null,transcript:o.transcript||"",
   where:o.where||"",when:o.when||"",witness:o.witness||"",
   district:S.district,urgency:(PLANS[o.type]||PLANS.other).urg==="immediate"?"immediate":"needs_review",
   status:"pending",handled:false,created:Date.now(),attempts:0};
+ if(o.formAns){ r.formAns=JSON.parse(JSON.stringify(o.formAns)); }
+ if(o.elig){ r.elig={ready:!!o.elig.ready,
+   eligible:o.elig.eligible.map(x=>({name:x.name,short:x.short,amount:x.amount||""})),
+   reasons:o.elig.reasons.slice(),missing:o.elig.missing.map(m=>({what:m.what,how:m.how}))};
+  /* rules decided it cleanly → it is a paperwork job, not a triage job */
+  r.urgency=o.elig.ready?"ready":"needs_review"; }
  if(o.audioBlob)r.audio=o.audioBlob;
  let durable=true;
  try{await DB.put(r);}catch(e){durable=false;}
@@ -654,16 +864,22 @@ window.addEventListener("online",syncQueue);
 async function badge(){const n=(await DB.all().catch(()=>[])).filter(r=>r.status==="pending").length;
  const e=document.getElementById("pendcount");if(e)e.textContent=n;}
 
+async function markIntroSeen(){ S.seenIntro=true; try{await DB.kvPut("seenIntro",1);}catch(e){} }
+
 /* ════ STATE ════ */
 function fresh(){return{sc:"role",user:null,district:"Purnia",pin:["","","",""],
  asst:[],asstBusy:false,recording:false,micError:null,pendingOffer:null,
+ hearMode:false,seenIntro:false,introStep:0,pendingForm:false,openingBlob:null,
+ F:null,                      // widow pension application, null until started
+ elig:null,slipFrom:null,
  liveText:"",asrWarned:false,confirmHeard:null,vgField:null,vgQueue:null,showDemo:false,lastBlob:null,
  hStep:1,hCat:null,hForm:{what:"",where:"",when:"",witness:""},hBlob:null,
  lastSubmission:null,cPage:0,schTab:"central",openItem:null,backTo:null,openFaq:null,
  inbox:[],openSub:null,dStep:1,dForm:{what:"",where:"",when:"",who:"",witness:""},
  modId:null,quizAns:null,points:0};}
 let S=fresh();
-async function logout(){TTS.stop();const pts=S.points;S=fresh();S.points=pts;MOCKSTAGE=[];render();}
+async function logout(){TTS.stop();releaseAudio();stopAllTimers();
+ const pts=S.points;S=fresh();S.points=pts;MOCKSTAGE=[];render();}
 async function wipeAll(){TTS.stop();S=fresh();MOCKSTAGE=[];try{await DB.clearAll();}catch(e){}render();}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.user){TTS.stop();S.asst=[];}});
 const level=()=>LEVELS.find(l=>S.points>=l.min&&S.points<=l.max)||LEVELS[0];
@@ -703,7 +919,10 @@ function hdr(title,back,cls){
  return `<div class="top ${cls||''}">
   ${back?`<button class="iconbtn ${cls?'onbrand':''}" data-act="back:${esc(back)}" aria-label="पीछे जाइए">${I.back(cls?'#fff':'var(--ink)')}</button>`:""}
   <h1 class="top-title">${esc(title)}</h1>
-  <button class="iconbtn ${cls?'onbrand':''}" data-act="replay" aria-label="फिर से सुनिए">${I.ear(cls?'#fff':'var(--brand)')}</button></div>
+  <button class="iconbtn ${cls?'onbrand':''} ${S.hearMode?'hearon':''}" data-act="hearmode"
+   aria-label="${S.hearMode?'सुनने का तरीका बंद कीजिए':'सुनिए — छूकर सुनने का तरीका'}"
+   aria-pressed="${S.hearMode?'true':'false'}">${I.ear(cls?'#fff':'var(--brand)')}</button></div>
+  ${HEARBAR()}
  <div id="ttsbanner" class="note bad" hidden style="margin:10px 14px 0"></div>`;}
 const DOCK=()=>`<div class="dock">
  <button class="dockmic" data-act="go:asst" aria-label="बोलकर बताइए">${I.mic('#fff',32)}<span>बोलकर बताइए</span></button>
@@ -713,22 +932,80 @@ const EDOCK=()=>`<div class="dock"><button class="dockemg" style="width:100%;fle
  <b style="font-size:18px">खतरा है? 112</b></button></div>`;
 /* When voice opens a page AND offers to escalate, the yes/no must travel with
    her to that page — otherwise the offer is spoken and then left behind. */
+const FORMBAR=()=>S.pendingForm?`<div class="note" style="border-color:var(--ok);background:#E9F3EA">
+  <div style="font-size:16px;font-weight:800;margin-bottom:9px">
+   मैं आपकी विधवा पेंशन की अर्जी बोलकर भरवा सकती हूँ। शुरू करें?</div>
+  <div style="display:flex;gap:8px">
+   <button class="bigbtn ok" style="margin:0;padding:13px;font-size:17px" data-act="formyes">हाँ, शुरू कीजिए</button>
+   <button class="bigbtn ghost" style="margin:0;padding:13px;font-size:17px" data-act="formno">अभी नहीं</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:11px;margin-top:11px">
+   <button class="micbig" id="micbtn" style="width:62px;height:62px;border-width:4px"
+    aria-label="दबाकर रखिए और कहिए हाँ या ना">${I.mic('#fff',30)}</button>
+   <span style="flex:1;font-size:14.5px;font-weight:700;color:var(--ink2)">
+    ${S.recording?"सुन रही हूँ…":"या माइक दबाकर कहिए — हाँ / ना"}</span></div>
+ </div>`:"";
 const OFFERBAR=()=>S.pendingOffer?`<div class="note" style="border-color:var(--brand)">
   <div style="font-size:15px;font-weight:800;margin-bottom:9px">क्या मैं आपकी बात वकील दीदी तक पहुँचा दूँ?</div>
   <div style="display:flex;gap:8px">
    <button class="bigbtn" style="margin:0;padding:13px;font-size:17px" data-act="offer:yes">हाँ, भेजिए</button>
    <button class="bigbtn ghost" style="margin:0;padding:13px;font-size:17px" data-act="offer:no">अभी नहीं</button>
-  </div></div>`:"";
+  </div>
+  <div style="display:flex;align-items:center;gap:11px;margin-top:11px">
+   <button class="micbig" id="micbtn" style="width:62px;height:62px;border-width:4px"
+    aria-label="दबाकर रखिए और कहिए हाँ या ना">${I.mic('#fff',30)}</button>
+   <span style="flex:1;font-size:14.5px;font-weight:700;color:var(--ink2)">
+    ${S.recording?"सुन रही हूँ…":"या माइक दबाकर कहिए — हाँ / ना"}</span></div>
+  </div>`:"";
+const HEARBAR=()=>S.hearMode?`<div class="hearbar" role="status">
+  <span>👂 सुनने का तरीका चालू है — किसी भी चीज़ को छूकर सुनिए</span>
+  <button data-act="hearmode" aria-label="सुनने का तरीका बंद कीजिए">बंद कीजिए</button></div>`:"";
 const LISTEN=()=>`<button class="listen" data-act="replay" aria-label="फिर से सुनिए">${I.ear()}<span>फिर से सुनिए</span></button>`;
 const STEPS=(n,of)=>`<div class="steps" aria-label="चरण ${n} of ${of}">${Array.from({length:of},(_,i)=>
  `<i class="${i<n?'on':''}"></i>`).join("")}</div>`;
 
 /* ════ SCREENS ════ */
 const SC={
+intro:()=>{const i=S.introStep||0;
+ const P=[
+  {ic:"person",c:"var(--brand)",
+   big:"सुनीता दीदी को भी यही दिक्कत थी",
+   sub:"उनके पति मारते थे। उन्होंने इसी फ़ोन में बोलकर बताया।",
+   say:"नमस्ते। सुनीता दीदी को भी यही दिक्कत थी। उनके पति मारते थे। उन्होंने इसी फ़ोन में बोलकर बताया। पढ़ना-लिखना नहीं आता था, फिर भी।"},
+  {ic:"mic",c:"var(--brand)",
+   big:"बस लाल बटन दबाकर बोलिए",
+   sub:"जितना चाहें बोलिए। जल्दी नहीं है। लिखना ज़रूरी नहीं।",
+   say:"आपको बस लाल बटन दबाकर बोलना है। जितना चाहें बोलिए, जल्दी नहीं है। लिखना ज़रूरी नहीं है।"},
+  {ic:"shield",c:"var(--ok)",
+   big:"वकील दीदी आपकी आवाज़ खुद सुनेंगी",
+   sub:"कोई मशीन नहीं। फिर वे आपको फ़ोन करेंगी।",
+   say:"आपकी आवाज़ वकील दीदी खुद सुनेंगी। कोई मशीन नहीं। फिर वे आपको फ़ोन करेंगी। सुनीता दीदी को अदालत से सुरक्षा आदेश मिला।"},
+  {ic:"ear",c:"var(--gold)",
+   big:"कुछ समझ न आए तो कान वाला बटन दबाइए",
+   sub:"ऊपर दाईं तरफ़। मैं फिर से बोलकर बताऊँगी।",
+   say:"कहीं भी कुछ समझ न आए तो ऊपर दाईं तरफ़ कान वाला बटन दबाइए। मैं फिर से बोलकर बताऊँगी।"}];
+ const pg=P[i];
+ return{speech:pg.say,
+  html:`<div class="top"><h1 class="top-title">जन सहायक</h1>
+    <button class="iconbtn" data-act="introskip" aria-label="छोड़िए, सीधे शुरू कीजिए">✕</button></div>
+   <div id="ttsbanner" class="note bad" hidden style="margin:10px 14px 0"></div>
+   <div class="body" style="justify-content:center;text-align:center">
+    <div style="width:110px;height:110px;margin:0 auto 20px">${I[pg.ic](pg.c)}</div>
+    <div style="font-size:25px;font-weight:800;line-height:1.35;margin-bottom:12px">${esc(pg.big)}</div>
+    <div style="font-size:17px;color:var(--ink2);font-weight:600;line-height:1.7">${esc(pg.sub)}</div>
+    <button class="listen" style="margin-top:20px" data-act="replay" aria-label="फिर से सुनिए">
+     ${I.ear()}<span>फिर से सुनिए</span></button>
+   </div>
+   <div class="pagedots" aria-hidden="true">${P.map((_,n)=>`<i class="${n===i?'on':''}"></i>`).join("")}</div>
+   <div class="navrow">
+    <button data-act="introskip" aria-label="छोड़िए">छोड़िए</button>
+    <button class="fwd" data-act="intronext" aria-label="${i<P.length-1?'आगे':'शुरू कीजिए'}">
+     ${i<P.length-1?'आगे':'शुरू कीजिए'} ${I.fwd()}</button></div>`};
+},
 role:()=>({speech:"नमस्ते। आप कौन हैं? मदद चाहिए तो बाईं तस्वीर, डिफेंडर हैं तो दाईं तस्वीर दबाइए।",
  html:`<div style="background:var(--brand);padding:42px 18px 20px;text-align:center;flex-shrink:0">
   <div style="font-size:30px;font-weight:800;color:#fff">जन सहायक</div>
-  <div style="font-size:13px;color:rgba(255,255,255,.85);margin-top:3px;font-weight:600">जनमन · जन न्याय अभियान</div></div>
+  <div style="font-size:14px;color:rgba(255,255,255,.85);margin-top:3px;font-weight:600">जनमन · जन न्याय अभियान</div></div>
  <div class="body" style="justify-content:center"><div id="ttsbanner" class="note bad" hidden></div>
   <div style="text-align:center;margin-bottom:16px"><div style="font-size:25px;font-weight:800">आप कौन हैं?</div></div>
   <div style="display:flex;gap:12px">
@@ -738,7 +1015,11 @@ role:()=>({speech:"नमस्ते। आप कौन हैं? मदद �
    <button class="choice" style="flex-direction:column;text-align:center;min-height:210px;justify-content:center;gap:12px"
     data-act="go:dlogin" aria-label="मैं डिफेंडर हूँ">${I.shield('var(--blue)')}
     <span class="cmain" style="font-size:19px;color:var(--blue)">मैं डिफेंडर<br>हूँ</span></button></div>
-  ${LISTEN()}</div>${EDOCK()}`}),
+  ${LISTEN()}
+  <button class="listen" style="border-style:solid;border-color:var(--line);background:transparent;margin-top:8px"
+   data-act="introplay" aria-label="पहले समझाइए — यह ऐप कैसे चलता है">
+   <span style="color:var(--ink2);font-size:15px">पहले समझाइए — यह कैसे चलता है</span></button>
+  </div>${EDOCK()}`}),
 
 clogin:()=>({speech:"अपना चार अंकों का कोड डालिए। कोड नहीं है तो नीचे वाला बटन दबाकर बिना कोड के मदद लीजिए।",
  html:hdr("आपका कोड","role")+`<div class="body">
@@ -755,8 +1036,11 @@ clogin:()=>({speech:"अपना चार अंकों का कोड ड
 home:()=>({speech:"आप क्या करना चाहते हैं? नीचे लाल पट्टी दबाकर कभी भी बोल सकते हैं।",
  html:`<div class="top"><button class="iconbtn" data-act="logout" aria-label="बाहर जाइए">${I.back()}</button>
   <h1 class="top-title">जन सहायक</h1>
-  <button class="iconbtn" data-act="replay" aria-label="फिर से सुनिए">${I.ear()}</button></div>
+  <button class="iconbtn ${S.hearMode?'hearon':''}" data-act="hearmode"
+   aria-label="${S.hearMode?'सुनने का तरीका बंद कीजिए':'सुनिए — छूकर सुनने का तरीका'}"
+   aria-pressed="${S.hearMode?'true':'false'}">${I.ear()}</button></div>
  <div id="ttsbanner" class="note bad" hidden style="margin:10px 14px 0"></div>
+ ${HEARBAR()}
  <div class="body">
   <button class="choice hot" data-act="help" aria-label="मुझे मदद चाहिए">
    <span class="cicon">${I.person('var(--brand)')}</span>
@@ -768,6 +1052,115 @@ home:()=>({speech:"आप क्या करना चाहते हैं? �
    <span class="cicon">${I.book()}</span>
    <span><span class="cmain">मुझे जानना है</span><span class="csub">हक़, योजनाएँ, नंबर, ऋण</span></span></button>
   ${LISTEN()}</div>${DOCK()}`}),
+
+
+/* ── widow pension application ── */
+form:()=>{const F=S.F||{i:0,ans:{},phase:"ask"},f=fCur()||FORM_FIELDS[0];
+ const total=FORM_FIELDS.length, done=Math.min(F.i,total), pct=Math.round(done/total*100);
+ const filled=FORM_FIELDS.filter(x=>F.ans[x.id]!==undefined);
+ return{speech:null,
+  html:hdr("अर्जी — विधवा पेंशन","home")+`
+  <div class="fprog" aria-label="${done} में से ${total} सवाल पूरे">
+   <div class="fprogbar"><i style="width:${pct}%"></i></div>
+   <div class="fprogtx">सवाल ${Math.min(F.i+1,total)} / ${total}</div></div>
+  <div class="body scroll">
+   ${F.phase==="confirm"
+    ?`<div class="card" style="border-color:var(--brand);background:var(--brandsoft)">
+       <div style="font-size:14px;font-weight:800;color:var(--brand)">${esc(f.rb)}</div>
+       <div style="font-size:24px;font-weight:800;line-height:1.35;margin:6px 0 12px">${esc(F.heard||"")}</div>
+       <div style="font-size:17px;font-weight:800;margin-bottom:9px">सही है?</div>
+       <div style="display:flex;gap:9px">
+        <button class="bigbtn ok" style="margin:0" data-act="fyes">हाँ, सही है</button>
+        <button class="bigbtn ghost" style="margin:0" data-act="fno">ना, बदलिए</button></div>
+       <div style="font-size:13.5px;color:var(--ink2);margin-top:9px;font-weight:600">
+        या माइक दबाकर बोलिए — हाँ / ना</div></div>`
+    :`<div class="card">
+       <div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:5px">अभी यह बताइए</div>
+       <div style="font-size:22px;font-weight:800;line-height:1.45">${esc(f.q)}</div>
+       ${f.optional?`<div style="font-size:14px;color:var(--ok);font-weight:700;margin-top:7px">बताना ज़रूरी नहीं — "छोड़िए" कहिए</div>`:""}
+      </div>`}
+
+   ${F.phase==="fallback"?`
+    <div class="note warn"><strong>बोलकर नहीं हो पा रहा?</strong><br>नीचे लिखकर या बटन दबाकर बता दीजिए।</div>
+    ${f.type==="yesno"
+     ?`<div style="display:flex;gap:9px;margin-bottom:11px">
+        <button class="bigbtn ok" style="margin:0" data-act="fpick:yes">हाँ</button>
+        <button class="bigbtn ghost" style="margin:0" data-act="fpick:no">ना</button></div>`
+     :`<input class="fld" id="fman" aria-label="${esc(f.rb)}" maxlength="120"
+         value="${esc((F.ans[f.id]&&F.ans[f.id].raw)||"")}" placeholder="${esc(f.rb)}">
+       <button class="bigbtn" style="margin:0 0 11px" data-act="fman">यही लिखा है</button>`}`:""}
+
+   ${S.micError?`<div class="note bad">${esc(S.micError)}</div>`:""}
+   <div class="micdock">
+    <div class="michint">${S.recording?("सुन रही हूँ… "+esc((S.liveText||"").slice(0,40))):
+      S.asstBusy?"समझ रही हूँ…":"दबाकर रखिए और बोलिए"}</div>
+    ${S.recording?`<div class="wave" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(i=>`<i style="animation-delay:${i*.09}s"></i>`).join("")}</div>`:""}
+    <button class="micbig ${S.recording?'rec':''}" id="micbtn" ${S.asstBusy?"disabled":""}
+     aria-label="दबाकर रखिए और जवाब बोलिए">${I.mic('#fff',54)}</button>
+    <div style="font-size:13.5px;color:var(--ink2);font-weight:600;text-align:center;line-height:1.6">
+     कह सकती हैं — "पीछे" · "फिर से" · "छोड़िए"</div></div>
+
+   ${filled.length?`<div class="card soft" style="margin-top:12px">
+     <div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:7px">अब तक भरा हुआ</div>
+     ${FORM_FIELDS.filter(x=>F.ans[x.id]!==undefined).map(x=>
+      `<div class="frow"><span class="fk">${esc(x.rb)}</span><span class="fvv">${esc(fv(x.id))}</span></div>`).join("")}
+    </div>`:""}
+  </div>${EDOCK()}`};
+},
+
+formResult:()=>{const e=S.elig||{eligible:[],reasons:[],missing:[]};
+ return{speech:eligSpeech(e,(S.F||{}).ans||{}),
+  html:hdr("नतीजा","form")+`<div class="body scroll">
+   <div class="card" style="border-color:${e.ready?'var(--ok)':'var(--gold)'};
+     background:${e.ready?'#E9F3EA':'#FFF4E0'}">
+    <div style="font-size:14px;font-weight:800;color:${e.ready?'var(--ok)':'#6B5416'}">
+     ${e.ready?"तैयार — कागज़ जुटाने हैं":"जाँच ज़रूरी"}</div>
+    ${e.eligible.length?e.eligible.map(x=>
+      `<div style="font-size:21px;font-weight:800;line-height:1.35;margin-top:7px">${esc(x.name)}</div>
+       ${x.amount?`<div style="font-size:19px;font-weight:800;color:var(--ok);margin-top:3px">${esc(x.amount)}</div>`:""}`).join("")
+     :`<div style="font-size:20px;font-weight:800;margin-top:7px">शायद नहीं — पर डिफेंडर दीदी देखेंगी</div>`}
+   </div>
+   ${e.reasons.length?`<div class="note warn"><strong>क्यों जाँच ज़रूरी है</strong><br>
+     ${e.reasons.map(r=>esc(r)).join("<br>")}</div>`:""}
+   ${e.missing.length?`<div class="card">
+     <div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:8px">अभी ये कागज़ चाहिए</div>
+     ${e.missing.map(m=>`<div style="padding:9px 0;border-bottom:2px solid var(--line)">
+       <div style="font-size:17px;font-weight:800">${esc(m.what)}</div>
+       <div style="font-size:14.5px;color:var(--ink2);line-height:1.7;margin-top:3px;font-weight:600">${esc(m.how)}</div>
+      </div>`).join("")}</div>`:""}
+   <div class="note"><strong>अर्जी कहाँ जमा होगी</strong><br>
+    प्रखंड कार्यालय का RTPS काउंटर · या serviceonline.bihar.gov.in<br>
+    आंगनवाड़ी सेविका मदद कर देंगी।</div>
+   <button class="bigbtn" data-act="go:slip">📄 भरी हुई अर्जी देखिए</button>
+   <button class="bigbtn ok" data-act="fsend">वकील दीदी को भेजिए</button>
+   <div style="display:flex;align-items:center;gap:11px;margin-top:11px">
+    <button class="micbig" id="micbtn" style="width:62px;height:62px;border-width:4px"
+     aria-label="दबाकर रखिए और कहिए भेजिए">${I.mic('#fff',30)}</button>
+    <span style="flex:1;font-size:14.5px;font-weight:700;color:var(--ink2)">
+     ${S.recording?"सुन रही हूँ…":'या माइक दबाकर कहिए — "भेजिए"'}</span></div>
+   ${LISTEN()}</div>${EDOCK()}`};
+},
+slip:()=>{const src=S.slipFrom||{ans:(S.F||{}).ans||{},elig:S.elig};
+ const e=src.elig||{eligible:[],missing:[]};
+ return{speech:"यह आपकी भरी हुई अर्जी है। छापने के लिए नीचे का बटन दबाइए। आधार और बैंक खाते की जगह जानबूझकर खाली है — वह काउंटर पर भरी जाएगी।",
+  html:hdr("भरी हुई अर्जी",S.slipFrom?"subOne":"formResult")+`<div class="body scroll">
+   <div class="note"><strong>यह क्या है</strong><br>
+    आपके जवाबों से बनी, पहले से भरी हुई अर्जी। इसे छापकर RTPS काउंटर पर ले जाइए।
+    आधार और बैंक खाते की जगह खाली है — वह वहीं भरी जाएगी।</div>
+   <div class="card" style="padding:12px">
+    ${FORM_FIELDS.map(f=>{const v=src.ans[f.id];if(v===undefined)return "";
+      const txt=v.skipped?"—":v.value===true?"हाँ":v.value===false?"ना":String(v.value||"—");
+      return `<div class="frow"><span class="fk">${esc(f.rb)}</span><span class="fvv">${esc(txt)}</span></div>`;}).join("")}
+    ${src.ans.rationType&&src.ans.rationType.value?
+      `<div class="frow"><span class="fk">कार्ड का प्रकार</span><span class="fvv">${esc(String(src.ans.rationType.value))}</span></div>`:""}
+    <div class="frow"><span class="fk">आधार संख्या</span><span class="fvv" style="color:var(--ink2)">काउंटर पर भरी जाएगी</span></div>
+    <div class="frow"><span class="fk">बैंक खाता</span><span class="fvv" style="color:var(--ink2)">काउंटर पर भरी जाएगी</span></div>
+   </div>
+   ${e.missing.length?`<div class="note warn"><strong>अभी ये कागज़ चाहिए</strong><br>
+     ${e.missing.map(m=>esc(m.what)).join(" · ")}</div>`:""}
+   <button class="bigbtn" data-act="print">🖨 छापिए / PDF</button>
+   ${LISTEN()}</div>${EDOCK()}`};
+},
 
 /* ── voice assistant ── */
 asst:()=>{const log=S.asst.length?S.asst:[{who:"app",
@@ -846,13 +1239,13 @@ h3:()=>{const c=CATS[S.hCat]||CATS.other,p=PLANS[S.hCat]||PLANS.other;
   <div class="card" style="border-color:${ucol};background:${ucol}0F">
    <div style="display:flex;gap:10px;align-items:center">
     <span style="width:38px;height:38px;flex-shrink:0">${I.warn(ucol)}</span>
-    <span><span style="display:block;font-size:12px;font-weight:800;color:${ucol}">${esc(utxt)}</span>
+    <span><span style="display:block;font-size:13.5px;font-weight:800;color:${ucol}">${esc(utxt)}</span>
     <span style="font-size:17px;font-weight:800">${esc(c.t)}</span></span></div></div>
   <div class="note bad"><strong>🛡️ पहले अपनी सुरक्षा</strong><br>${esc(p.safe)}</div>
-  <div class="card"><div style="font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:9px">📌 क्या करना है</div>
+  <div class="card"><div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:9px">📌 क्या करना है</div>
    ${p.steps.map((s,i)=>`<div style="display:flex;gap:9px;padding:6px 0;font-size:15px;line-height:1.6;font-weight:600">
     <span style="color:var(--brand);font-weight:800;flex-shrink:0">${i+1}.</span><span>${esc(s)}</span></div>`).join("")}</div>
-  ${p.law!=="—"?`<div class="note warn" style="font-size:13px"><strong>कानून:</strong> ${esc(p.law)}</div>`:""}
+  ${p.law!=="—"?`<div class="note warn" style="font-size:14px"><strong>कानून:</strong> ${esc(p.law)}</div>`:""}
   ${p.money!=="—"?`<div class="note ok" style="font-size:13.5px"><strong>💰 मुआवज़ा:</strong> ${esc(p.money)}</div>`:""}
   <a class="telbtn" style="display:block;text-align:center;margin-bottom:10px" href="tel:${esc(p.tel)}"
    aria-label="हेल्पलाइन ${esc(p.tel)} पर फ़ोन कीजिए">📞 अभी फ़ोन कीजिए — ${esc(p.tel)}</a>
@@ -872,7 +1265,7 @@ sent:()=>{const d=S.lastSubmission||{},f=FELLOW[S.district],on=navigator.onLine;
   <div class="pending" style="margin-top:12px;text-align:left"><span class="dot" aria-hidden="true"></span>
    <span style="flex:1;font-size:14px;font-weight:700">भेजने के लिए बाकी: <span id="pendcount">…</span></span></div>
   <div class="note" style="text-align:left">${esc(sub)}</div>
-  <div class="note warn" style="text-align:left;font-size:13px">इस प्रोटोटाइप में आपकी बात इसी फ़ोन में रखी है।
+  <div class="note warn" style="text-align:left;font-size:14px">इस प्रोटोटाइप में आपकी बात इसी फ़ोन में रखी है।
    असली ऐप में यह जनमन के सर्वर पर जाएगी।</div>
   <button class="bigbtn ghost" data-act="go:mine">मेरी भेजी बातें देखिए</button>
   ${LISTEN()}</div>${DOCK()}`};},
@@ -905,7 +1298,7 @@ rightOne:()=>{const r=RIGHTS.find(x=>x.id===S.openItem)||RIGHTS[0];
  html:hdr(r.t,S.backTo||"rights")+`<div class="body scroll">
   ${OFFERBAR()}
   <div class="card"><div style="font-size:17px;line-height:1.95;font-weight:600;white-space:pre-line">${esc(r.body)}</div></div>
-  <div class="note warn" style="font-size:13px"><strong>कानून:</strong> ${esc(r.law)}</div>
+  <div class="note warn" style="font-size:14px"><strong>कानून:</strong> ${esc(r.law)}</div>
   <div style="font-size:14px;font-weight:800;margin:4px 0 8px">अक्सर पूछे जाने वाले सवाल</div>
   ${r.faq.map((f,i)=>`<div class="faq ${S.openFaq===i?'open':''}" data-act="faq:${i}" role="button" tabindex="0"
    aria-label="${esc(f[0])}"><div class="faqq">${esc(f[0])}</div>
@@ -927,14 +1320,14 @@ schemeOne:()=>{let s=null;for(const k in SCHEMES){const f=SCHEMES[k].find(x=>x.i
  if(!s)s=SCHEMES.central[0];
  return{speech:`${s.t}। ${s.d}। कौन ले सकता है — ${s.who}। कहाँ जाएँ — ${s.where}।`,
  html:hdr(s.t,S.backTo||"schemes")+`<div class="body scroll">
-  ${OFFERBAR()}
+  ${FORMBAR()}${OFFERBAR()}
   <div class="card"><div style="font-size:18px;font-weight:800;margin-bottom:6px">${esc(s.d)}</div>
-   <div style="font-size:13px;font-weight:800;color:var(--ink2);margin-top:12px">कौन ले सकता है</div>
+   <div style="font-size:14px;font-weight:800;color:var(--ink2);margin-top:12px">कौन ले सकता है</div>
    <div style="font-size:15px;line-height:1.7;margin-top:3px">${esc(s.who)}</div>
-   <div style="font-size:13px;font-weight:800;color:var(--ink2);margin-top:12px">क्या कागज़ चाहिए</div>
+   <div style="font-size:14px;font-weight:800;color:var(--ink2);margin-top:12px">क्या कागज़ चाहिए</div>
    ${s.docs.map(d=>`<div style="font-size:15px;padding:3px 0;display:flex;gap:7px">
     <span style="color:var(--ok);font-weight:800">✓</span>${esc(d)}</div>`).join("")}
-   <div style="font-size:13px;font-weight:800;color:var(--ink2);margin-top:12px">कहाँ जाएँ</div>
+   <div style="font-size:14px;font-weight:800;color:var(--ink2);margin-top:12px">कहाँ जाएँ</div>
    <div style="font-size:15px;margin-top:3px">${esc(s.where)}</div>
    ${s.amount?`<div class="note ok" style="margin:12px 0 0;font-size:14.5px">
      <strong>कितना मिलेगा</strong><br>${esc(s.amount)}</div>`:""}</div>
@@ -946,7 +1339,7 @@ schemeOne:()=>{let s=null;for(const k in SCHEMES){const f=SCHEMES[k].find(x=>x.i
 
 tel:()=>({speech:"ज़रूरी नंबर। किसी भी नंबर को दबाइए, फ़ोन अपने आप लग जाएगा।",
  html:hdr("ज़रूरी नंबर",S.backTo||"know")+`<div class="body scroll">${HELP.map(g=>
-  `<div class="card soft"><div style="font-size:13px;font-weight:800;color:var(--brand);margin-bottom:4px">${esc(g.c)}</div>
+  `<div class="card soft"><div style="font-size:14px;font-weight:800;color:var(--brand);margin-bottom:4px">${esc(g.c)}</div>
    ${g.e.map(([n,num])=>`<div class="telrow"><span style="font-size:16px;font-weight:700">${esc(n)}</span>
     <a class="telbtn" href="tel:${esc(num)}" aria-label="${esc(n)} को फ़ोन">${esc(num)}</a></div>`).join("")}</div>`).join("")}
  </div>${DOCK()}`}),
@@ -999,14 +1392,17 @@ dlogin:()=>({speech:"डिफेंडर लॉगिन।",
 dhome:()=>{const L=level();
  return{speech:"डिफेंडर डैशबोर्ड।",load:"inbox",
  html:`<div class="top blue"><button class="iconbtn onbrand" data-act="logout" aria-label="लॉग आउट">${I.back('#fff')}</button>
-  <h1 class="top-title">सुनीता · पूर्णिया</h1>
-  <button class="iconbtn onbrand" data-act="replay" aria-label="सुनिए">${I.ear('#fff')}</button></div>
+  <h1 class="top-title">रीना · पूर्णिया</h1>
+  <button class="iconbtn onbrand ${S.hearMode?'hearon':''}" data-act="hearmode"
+   aria-label="${S.hearMode?'सुनने का तरीका बंद कीजिए':'सुनिए — छूकर सुनने का तरीका'}"
+   aria-pressed="${S.hearMode?'true':'false'}">${I.ear('#fff')}</button></div>
  <div id="ttsbanner" class="note bad" hidden style="margin:10px 14px 0"></div>
+ ${HEARBAR()}
  <div class="body scroll" style="padding-top:12px">
   <div class="card" style="background:${L.c};border-color:${L.c};color:#fff;display:flex;gap:13px;align-items:center">
    <span style="font-size:34px">${L.b}</span>
    <span><span style="display:block;font-size:18px;font-weight:800">${esc(L.t)}</span>
-   <span style="font-size:13px;opacity:.9">${S.points} अंक</span></span></div>
+   <span style="font-size:14px;opacity:.9">${S.points} अंक</span></span></div>
   <button class="choice sm" data-act="go:inbox" aria-label="नई आवाज़ सुनिए">
    <span class="cicon">${I.mic('var(--red)',40)}</span>
    <span><span class="cmain">नई आवाज़ सुनिए</span><span class="csub">समुदाय से आई रिकॉर्डिंग</span></span>
@@ -1030,7 +1426,7 @@ dhome:()=>{const L=level();
 
 inbox:()=>({speech:"समुदाय से आई रिकॉर्डिंग। मशीन नहीं सुनती — आप सुनती हैं।",load:"inbox",
  html:hdr("नई आवाज़","dhome")+`<div class="body scroll">
-  <div class="note warn" style="font-size:13px">इस प्रोटोटाइप में कतार इसी फ़ोन में रखी है।
+  <div class="note warn" style="font-size:14px">इस प्रोटोटाइप में कतार इसी फ़ोन में रखी है।
    असली ऐप में यह आपके ज़िले के सर्वर से आएगी।</div>
   <div id="inboxlist"><div class="empty">लोड हो रहा है…</div></div></div>${EDOCK()}`}),
 
@@ -1039,23 +1435,37 @@ subOne:()=>{const s=S.openSub;if(!s)return SC.inbox();
  const t=new Date(s.created).toLocaleString("hi-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
  return{speech:`${c.t}। ${s.transcript?s.transcript:"कोई लिखित बात नहीं — सिर्फ़ आवाज़।"}`,
  html:hdr("रिकॉर्डिंग","inbox")+`<div class="body scroll">
-  <div class="card"><div class="chip ${s.urgency==="immediate"?"c":"g"}">${s.urgency==="immediate"?"तुरंत":"जाँच ज़रूरी"}</div>
+  <div class="card"><div class="chip ${s.urgency==="immediate"?"c":s.urgency==="ready"?"l":"g"}">${
+    s.urgency==="immediate"?"तुरंत":s.urgency==="ready"?"तैयार — कागज़ जुटाने हैं":"जाँच ज़रूरी"}</div>
    <div style="font-size:19px;font-weight:800;margin-top:3px">${esc(c.t)}</div>
-   <div style="font-size:13px;color:var(--ink2);font-weight:700;margin-top:3px">${esc(t)} · ${esc(s.district)}</div></div>
+   <div style="font-size:14px;color:var(--ink2);font-weight:700;margin-top:3px">${esc(t)} · ${esc(s.district)}</div></div>
   <div class="card" style="display:flex;gap:12px;align-items:center">
    ${s.audio?`<button class="playbtn" id="playbtn" data-act="play" aria-label="रिकॉर्डिंग सुनिए">▶</button>`
     :`<span class="playbtn" style="opacity:.35" aria-hidden="true">▶</span>`}
    <span style="flex:1"><span style="display:block;font-size:15px;font-weight:800">आवाज़ सुनिए</span>
-   <span style="font-size:12px;color:var(--ink2);font-weight:600" id="playstate">${
+   <span style="font-size:13.5px;color:var(--ink2);font-weight:600" id="playstate">${
      s.audio?"उनकी अपनी आवाज़ — दबाकर सुनिए":"इस बार सिर्फ़ लिखित बात आई"}</span></span></div>
   ${s.audio?`<audio id="subaudio" preload="metadata" style="display:none"></audio>`:""}
-  ${s.transcript?`<div class="card"><div style="font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px">उन्होंने क्या कहा</div>
+  ${s.formAns?`<div class="card" style="border-color:var(--ok)">
+   <div style="font-size:14px;font-weight:800;color:var(--ok);margin-bottom:7px">
+    विधवा पेंशन — बोलकर भरी अर्जी</div>
+   ${FORM_FIELDS.map(f=>{const v=s.formAns[f.id];if(v===undefined)return "";
+     const txt=v.skipped?"—":v.value===true?"हाँ":v.value===false?"ना":String(v.value||"—");
+     return `<div class="frow"><span class="fk">${esc(f.rb)}</span><span class="fvv">${esc(txt)}</span></div>`;}).join("")}
+   ${s.elig?`<div class="note ${s.elig.ready?'ok':'warn'}" style="margin:11px 0 0">
+     <strong>${s.elig.ready?"तैयार — कागज़ जुटाने हैं":"जाँच ज़रूरी"}</strong><br>
+     ${s.elig.eligible.length?esc(s.elig.eligible.map(x=>x.name+(x.amount?" ("+x.amount+")":"")).join(" · ")):"नियमों से तय नहीं हुआ"}
+     ${s.elig.missing.length?"<br>अभी चाहिए: "+esc(s.elig.missing.map(m=>m.what).join(", ")):""}
+     ${s.elig.reasons.length?"<br>"+esc(s.elig.reasons.join(" ")):""}</div>`:""}
+   <button class="bigbtn" style="margin-top:11px" data-act="dslip">📄 स्लिप देखिए / छापिए</button>
+  </div>`:""}
+  ${s.transcript?`<div class="card"><div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:6px">उन्होंने क्या कहा</div>
    <div style="font-size:16px;line-height:1.8;font-weight:600">${esc(s.transcript)}</div></div>`:""}
   ${(s.where||s.when||s.witness)?`<div class="card soft">
    ${s.where?`<div style="font-size:14px;padding:3px 0"><strong>कहाँ:</strong> ${esc(s.where)}</div>`:""}
    ${s.when?`<div style="font-size:14px;padding:3px 0"><strong>कब:</strong> ${esc(s.when)}</div>`:""}
    ${s.witness?`<div style="font-size:14px;padding:3px 0"><strong>गवाह:</strong> ${esc(s.witness)}</div>`:""}</div>`:""}
-  <div class="note warn" style="font-size:13px"><strong>लागू कानून:</strong> ${esc(p.law)}</div>
+  <div class="note warn" style="font-size:14px"><strong>लागू कानून:</strong> ${esc(p.law)}</div>
   ${s.type==="child"?`<div class="note bad"><strong>⚠ POCSO — रिपोर्ट करना कानूनन ज़रूरी</strong><br>
    धारा 19 के तहत आपको SJPU या पुलिस को बताना ही होगा। अंदरूनी तौर पर आगे बढ़ा देना काफ़ी नहीं है।</div>`:""}
   ${s.handled?`<div class="note ok"><strong>✓ आपने यह ले लिया है</strong></div>`
@@ -1072,7 +1482,7 @@ dcases:()=>({speech:"आपके चल रहे मामले।",
    `<div class="card"><div class="chip ${ch}">${esc(r)}</div>
     <div style="font-size:17px;font-weight:800;margin-top:3px">${esc(t)}</div>
     <div style="font-size:14px;color:var(--ink2);font-weight:700;margin-top:4px">📅 ${esc(n)}</div></div>`).join("")}
-  <div class="note blue" style="font-size:13px">असली तैनाती में यह सूची सर्वर से आएगी, सिर्फ़ आपके ज़िले की।</div>
+  <div class="note blue" style="font-size:14px">असली तैनाती में यह सूची सर्वर से आएगी, सिर्फ़ आपके ज़िले की।</div>
  </div>${EDOCK()}`}),
 
 dinc:()=>{const st=S.dStep;
@@ -1081,7 +1491,7 @@ dinc:()=>{const st=S.dStep;
    <div style="width:82px;height:82px;border-radius:50%;background:var(--ok);display:flex;align-items:center;
     justify-content:center;margin:14px auto 12px">${I.tick('#fff')}</div>
    <div class="hd">घटना दर्ज हो गई</div>
-   <div class="card" style="text-align:left"><div style="font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:8px">आगे क्या</div>
+   <div class="card" style="text-align:left"><div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:8px">आगे क्या</div>
     ${["तुरंत जनमन के वकील को बताइए","Zero FIR दर्ज कराइए — किसी भी थाने में",
        "सरकारी अधिकारी शामिल हों तो NHRC को लिखिए — nhrc.nic.in",
        "सारे सबूत संभालकर रखिए — फोटो, कागज़, रिकॉर्डिंग",
@@ -1096,7 +1506,7 @@ dinc:()=>{const st=S.dStep;
    <textarea class="fld" id="dwho" rows="2" maxlength="300" data-dfld="who" aria-label="आरोपी कौन">${esc(S.dForm.who)}</textarea>
    <label class="lbl" for="dwit">गवाह</label>
    <textarea class="fld" id="dwit" rows="2" maxlength="300" data-dfld="witness" aria-label="गवाह">${esc(S.dForm.witness)}</textarea>
-   <div class="note warn" style="font-size:13px">सबूत (फोटो, कागज़) अभी अपने फ़ोन में अलग फ़ोल्डर में रखिए।
+   <div class="note warn" style="font-size:14px">सबूत (फोटो, कागज़) अभी अपने फ़ोन में अलग फ़ोल्डर में रखिए।
     असली ऐप में यहाँ से सीधे जोड़ सकेंगी।</div></div>
    <div class="navrow"><button data-act="back:dinc1" aria-label="पीछे">${I.back()} पीछे</button>
     <button class="fwd" data-act="dinc3" aria-label="दर्ज कीजिए">दर्ज कीजिए ${I.fwd()}</button></div>${EDOCK()}`};
@@ -1126,7 +1536,7 @@ modOne:()=>{const m=MODULES.find(x=>x.id===S.openItem)||MODULES[0];
  html:hdr(m.t,"train")+`<div class="body scroll">
   <div class="card"><div style="font-size:16px;line-height:1.9;font-weight:600;white-space:pre-line">${esc(m.body)}</div></div>
   <div class="card" style="background:var(--brandsoft);border-color:var(--brand)">
-   <div style="font-size:13px;font-weight:800;color:var(--brand);margin-bottom:9px">📝 सवाल</div>
+   <div style="font-size:14px;font-weight:800;color:var(--brand);margin-bottom:9px">📝 सवाल</div>
    <div style="font-size:16px;font-weight:800;margin-bottom:11px;line-height:1.5">${esc(m.q.q)}</div>
    ${m.q.o.map((o,i)=>{const show=S.quizAns!==null,ok=i===m.q.a,sel=S.quizAns===i;
     const cls=show&&ok?"right":show&&sel&&!ok?"wrong":"";
@@ -1140,7 +1550,7 @@ modOne:()=>{const m=MODULES.find(x=>x.id===S.openItem)||MODULES[0];
 refer:()=>({speech:"नया डिफेंडर जोड़िए। अपना रेफरल कोड साझा कीजिए।",
  html:hdr("नया डिफेंडर","dhome")+`<div class="body scroll">
   <div class="card" style="text-align:center;background:var(--brandsoft);border-color:var(--brand)">
-   <div style="font-size:13px;color:var(--ink2);font-weight:700">आपका रेफरल कोड</div>
+   <div style="font-size:14px;color:var(--ink2);font-weight:700">आपका रेफरल कोड</div>
    <div style="font-size:30px;font-weight:800;color:var(--brand);letter-spacing:3px;margin:6px 0">JNY-PUR-014</div>
    <button class="bigbtn" style="margin-top:4px" data-act="copycode">कोड साझा कीजिए</button></div>
   <div class="card"><div style="font-size:15px;font-weight:800;margin-bottom:8px">अच्छा डिफेंडर कौन बनता है?</div>
@@ -1148,9 +1558,187 @@ refer:()=>({speech:"नया डिफेंडर जोड़िए। अप
       "पढ़-लिख सकने वाला (कोई भी शिक्षा)","जिस पर समुदाय भरोसा करे"].map(x=>
     `<div style="display:flex;gap:8px;padding:4px 0;font-size:15px;font-weight:600">
      <span style="color:var(--ok);font-weight:800">✓</span>${esc(x)}</div>`).join("")}</div>
-  <div class="note blue" style="font-size:13px">नाम भेजने के बाद ज़िला टीम सात दिन में संपर्क करेगी।</div>
+  <div class="note blue" style="font-size:14px">नाम भेजने के बाद ज़िला टीम सात दिन में संपर्क करेगी।</div>
  </div>${EDOCK()}`})
 };
+
+
+/* ════ WIDOW PENSION APPLICATION — voice-guided ════
+   One question at a time. She answers, it is read back, she confirms.
+   Two failed tries drop to typing or buttons rather than looping.
+   "पीछे" / "फिर से" / "छोड़िए" work at any point. */
+function formStart(){
+ S.F={i:0,ans:{},phase:"intro",tries:0,sub:false,done:false};
+ S.sc="form";lastScreen=null;render();
+ say("ठीक है। मैं एक-एक करके पूछूँगी। यह जानकारी सिर्फ़ आपकी अर्जी के लिए है। "+
+     "कोई सवाल छोड़ना हो तो कहिए — छोड़िए। अब पहला सवाल।",()=>{S.F.phase="ask";render();formAsk();});
+}
+function fCur(){ const F=S.F; if(!F) return null;
+ const f=FORM_FIELDS[F.i]; if(!f) return null;
+ return (F.sub&&f.follow)?Object.assign({},f.follow,{parent:f.id,type:f.follow.type||"text"}):f; }
+function formAsk(){ const f=fCur(); if(!f) return; say(f.q); }
+
+function formAnswer(text){
+ const F=S.F,f=fCur(); if(!F||!f) return;
+ const cmd=parseCommand(text);
+ if(cmd==="repeat"){ formAsk(); return; }
+ if(cmd==="back"){
+  if(F.sub) F.sub=false; else if(F.i>0) F.i--;
+  F.phase="ask";F.tries=0;render();
+  say("ठीक है, पिछला सवाल।",formAsk); return; }
+ if(cmd==="skip"){
+  if(f.optional){ F.ans[f.id]={value:"",raw:"",skipped:true};
+   formNext("छोड़ दिया।"); return; }
+  say("यह सवाल ज़रूरी है। एक बार और बोलिए।",formAsk); return; }
+
+ /* store by type */
+ let value,shown;
+ if(f.type==="yesno"){
+  const yn=parseYesNo(text);
+  if(yn===null){ F.tries++; render();
+   say("मैं समझ नहीं पाई। सिर्फ़ हाँ या ना कहिए।",()=>{ if(F.tries>=2){F.phase="fallback";render();} });
+   return; }
+  value=yn; shown=yn?"हाँ":"ना";
+ } else if(f.type==="age"){
+  const a=parseAge(text);
+  F.ans[f.id]={value:a.raw,raw:a.raw,num:a.n};
+  shown=a.n?(a.n+" साल"+(a.raw.match(/\d/)?"":" (जैसा बताया: "+a.raw+")")):a.raw;
+  F.phase="confirm";F.heard=shown;render();
+  say(f.rb+" — "+shown+"। सही है?"); return;
+ } else if(f.type==="digits"){
+  const d=parseDigits(text); value=d.digits||d.raw; shown=value;
+ } else if(f.dflt && parseYesNo(text)===true){ value=f.dflt; shown=value;
+ } else { value=text.trim(); shown=value; }
+
+ if(f.type!=="age"){ F.ans[f.id]={value,raw:text.trim()}; }
+ F.phase="confirm";F.heard=shown;render();
+ say(f.rb+" — "+shown+"। सही है?");
+}
+
+function formConfirm(ok){
+ const F=S.F,f=fCur(); if(!F||!f) return;
+ if(!ok){
+  delete F.ans[f.id]; F.tries++; F.phase=F.tries>=2?"fallback":"ask"; render();
+  say(F.tries>=2 ? "कोई बात नहीं। नीचे लिखकर या बटन दबाकर बता दीजिए।"
+                 : "कोई बात नहीं, फिर से बोलिए।", ()=>{ if(F.tries<2) formAsk(); });
+  return; }
+ formNext();
+}
+function formNext(prefix){
+ const F=S.F,f=FORM_FIELDS[F.i];
+ /* a yes answer may open a follow-up (ration card type) */
+ if(!F.sub && f.follow && F.ans[f.id] && F.ans[f.id].value===true){
+  F.sub=true;F.phase="ask";F.tries=0;render();
+  say((prefix?prefix+" ":"")+fCur().q); return; }
+ F.sub=false;F.i++;F.tries=0;
+ if(F.i>=FORM_FIELDS.length){ formFinish(); return; }
+ F.phase="ask";render();
+ say((prefix?prefix+" ":"")+fCur().q);
+}
+function formFinish(){
+ const F=S.F;F.done=true;F.phase="summary";
+ S.elig=checkEligibility(F.ans);
+ S.sc="formResult";lastScreen=null;render();
+ say(eligSpeech(S.elig,F.ans));
+}
+function eligSpeech(e,a){
+ let t="";
+ if(e.eligible.length){
+  t+="आप "+e.eligible.map(x=>x.short).join(" और ")+" के लिए पात्र लगती हैं। ";
+  const st=e.eligible.find(x=>x.id==="state");
+  if(st) t+="अभी की दर से हर महीने ग्यारह सौ रुपये। दर सरकार बदल सकती है, काउंटर पर पक्का कर लीजिए। ";
+ }
+ if(e.unsure) t+="कुछ बातें साफ़ नहीं हुईं, इसलिए डिफेंडर दीदी खुद जाँच करेंगी। ";
+ if(!e.eligible.length && !e.unsure) t+="नियमों से अभी पात्रता नहीं बन रही। डिफेंडर दीदी फिर भी देखेंगी। ";
+ if(e.missing.length) t+="अभी ये कागज़ चाहिए — "+e.missing.map(m=>m.what).join(", ")+"। ";
+ t+="अर्जी RTPS काउंटर पर, प्रखंड कार्यालय में जमा होगी।";
+ return t;
+}
+
+/* field value for display */
+function fv(id){ const a=S.F&&S.F.ans[id]; if(!a) return "";
+ if(a.skipped) return "—";
+ if(a.value===true) return "हाँ"; if(a.value===false) return "ना";
+ return String(a.value||""); }
+
+
+/* ════ PRE-FILLED APPLICATION SLIP ════
+   Laid out as a social security pension application. Aadhaar, bank and IFSC are
+   left deliberately blank — they are filled in at the counter, never spoken. */
+function slipHTML(ans,elig){
+ const a=id=>{const v=ans[id];if(!v)return "—";
+  if(v.skipped)return "—"; if(v.value===true)return "हाँ"; if(v.value===false)return "ना";
+  return String(v.value||"—");};
+ const today=new Date().toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
+ const e=elig||{eligible:[],missing:[]};
+ const row=(k,v)=>`<tr><td class="k">${esc(k)}</td><td>${esc(v)}</td></tr>`;
+ return `
+ <div class="sl-h">
+  <b>सामाजिक सुरक्षा पेंशन — आवेदन (पहले से भरी प्रति)</b>
+  <span>विधवा पेंशन · समाज कल्याण विभाग, बिहार सरकार</span></div>
+ <div class="sl-ph">फोटो<br>यहाँ<br>चिपकाएँ</div>
+ <div class="sl-sec">1. आवेदिका का विवरण</div>
+ <table class="sl-t">
+  ${row("आवेदिका का नाम",a("name"))}
+  ${row("पति का नाम (स्वर्गीय)",a("husband"))}
+  ${row("आयु",a("age"))}
+  ${row("पति की मृत्यु — कब",a("death"))}
+  ${row("ग्राम / पंचायत / प्रखंड",a("village"))}
+  ${row("ज़िला",a("district"))}
+  ${row("जाति श्रेणी",a("category"))}
+  ${row("मोबाइल सं.",a("mobile"))}
+ </table>
+ <div class="sl-sec">2. काउंटर पर भरे जाने वाले विवरण</div>
+ <table class="sl-t">
+  <tr><td class="k">आधार संख्या<div class="sl-note">आवेदिका के पास आधार: ${esc(a("aadhaar"))}</div></td>
+      <td><div class="sl-box"></div></td></tr>
+  <tr><td class="k">बैंक खाता संख्या<div class="sl-note">अपने नाम से खाता: ${esc(a("bank"))}</div></td>
+      <td><div class="sl-box"></div></td></tr>
+  <tr><td class="k">IFSC कोड</td><td><div class="sl-box"></div></td></tr>
+  <tr><td class="k">राशन कार्ड सं.<div class="sl-note">राशन कार्ड: ${esc(a("ration"))}${
+      ans.rationType&&ans.rationType.value?" · प्रकार: "+esc(String(ans.rationType.value)):""}</div></td>
+      <td><div class="sl-box"></div></td></tr>
+ </table>
+ <div class="sl-note">आधार और बैंक खाता संख्या जानबूझकर खाली रखी गई है। यह जानकारी बोलकर नहीं ली जाती।</div>
+ <div class="sl-sec">3. संलग्न कागज़</div>
+ <table class="sl-t">
+  <tr><td class="k">पति का मृत्यु प्रमाण पत्र</td><td>${esc(a("deathcert"))}${
+    ans.deathcert&&ans.deathcert.value===false?" — बनवाना है":""}</td></tr>
+  <tr><td class="k">आधार कार्ड</td><td>${esc(a("aadhaar"))}</td></tr>
+  <tr><td class="k">बैंक पासबुक</td><td>${esc(a("bank"))}</td></tr>
+  <tr><td class="k">राशन कार्ड</td><td>${esc(a("ration"))}</td></tr>
+  <tr><td class="k">फोटो</td><td>काउंटर पर लगाएँ</td></tr>
+ </table>
+ <div class="sl-sec">4. प्रारंभिक पात्रता (जन सहायक द्वारा, नियमों के आधार पर)</div>
+ <table class="sl-t">
+  <tr><td class="k">नतीजा</td><td>${e.ready?"तैयार — कागज़ जुटाने हैं":"जाँच ज़रूरी — डिफेंडर देखेंगी"}</td></tr>
+  ${e.eligible.length?`<tr><td class="k">संभावित योजना</td><td>${
+    e.eligible.map(x=>esc(x.name)+(x.amount?" ("+esc(x.amount)+")":"")).join("<br>")}</td></tr>`:""}
+  ${e.missing.length?`<tr><td class="k">अभी चाहिए</td><td>${
+    e.missing.map(m=>esc(m.what)).join("<br>")}</td></tr>`:""}
+  <tr><td class="k">राशि</td><td>राज्य पेंशन ₹1,100 प्रति माह (जून 2025 की घोषणा के अनुसार)। वर्तमान दर RTPS काउंटर पर पक्की कर लें।</td></tr>\n  <tr><td class="k">जमा कहाँ</td><td>RTPS काउंटर, प्रखंड कार्यालय · serviceonline.bihar.gov.in</td></tr>
+ </table>
+ <div class="sl-sign">
+  <div>आवेदिका का हस्ताक्षर / अंगूठा निशान</div>
+  <div>दिनांक: ${esc(today)}</div>
+  <div>RTPS काउंटर की मुहर</div></div>
+ <div class="sl-f">यह जन सहायक से बनी पहले से भरी हुई प्रति है। अंतिम आवेदन RTPS काउंटर पर जमा होगा।</div>`;
+}
+function mountSlip(ans,elig){
+ const el=document.getElementById("slipsheet");
+ if(el) el.innerHTML=slipHTML(ans,elig);
+}
+async function formSend(){
+ const F=S.F||{ans:{}}, e=S.elig||checkEligibility(F.ans);
+ const r=await submitMatter({
+  type:"scheme", subType:"widow_pension",
+  transcript:(F.ans.name&&F.ans.name.value?F.ans.name.value+" — ":"")+"विधवा पेंशन की अर्जी",
+  where:(F.ans.village&&F.ans.village.value)||"", when:(F.ans.death&&F.ans.death.value)||"",
+  audioBlob:S.openingBlob||S.lastBlob, formAns:F.ans, elig:e});
+ S.sc="sent";lastScreen=null;render();
+ say(e.ready?"अर्जी भेज दी गई। डिफेंडर दीदी कागज़ जुटाने में मदद करेंगी।"
+            :"अर्जी भेज दी गई। डिफेंडर दीदी जाँच करके आपको फ़ोन करेंगी।");
+}
 
 /* ════ ASSISTANT ════ */
 function push(w,t,n){S.asst.push({who:w,text:t,note:n});}
@@ -1166,6 +1754,9 @@ async function handleTranscript(tr,blob,skipEcho){
   say(S.asst[S.asst.length-2].text,()=>{S.sc="sent";render();});return;}
  push("app",intent.say);
  if(intent.offer)S.pendingOffer=intent.offer;
+ if(intent.askForm){S.pendingForm=true;        // "शुरू करें?" — answered by voice or tap
+  if(blob)S.openingBlob=blob;                  // keep her own words for the defender
+ }
  S.asstBusy=false;render();
  say(intent.say,()=>{
   if(intent.call){try{location.href="tel:"+intent.call;}catch(e){}return;}
@@ -1205,13 +1796,15 @@ async function getTranscript(blob){
  }catch(e){ return {text:"", conf:0, via:"none"}; }
 }
 
+let micBusy=false;
 async function micDown(){
- if(S.recording||S.asstBusy)return;TTS.stop();
+ if(micBusy||S.recording||S.asstBusy)return;
+ micBusy=true;TTS.stop();
  if(!await REC.start()){
   S.micError=REC.err==="NotAllowedError"
    ?"माइक की अनुमति नहीं मिली। फ़ोन की सेटिंग में माइक चालू कीजिए — या नीचे लिखकर बता दीजिए, वह भी चलेगा।"
    :"इस फ़ोन में माइक नहीं चल रहा। नीचे लिखकर बता दीजिए, वह भी चलेगा।";
-  render();say(S.micError);return;}
+  micBusy=false;render();say(S.micError);return;}
  if(!ASR.supported && !S.asrWarned){
   S.asrWarned=true;
   S.micError="यह ब्राउज़र आवाज़ नहीं पहचानता। आपकी आवाज़ रिकॉर्ड हो रही है और वकील दीदी खुद सुनेंगी।";
@@ -1224,26 +1817,74 @@ async function micDown(){
   if(hw && S.sc==="h2" && S.vgField==="what"){ hw.value=t; S.hForm.what=t; }
  };
  ASR.start();
+ S.lastBlob=null;            // a recording belongs to one utterance only
  S.liveText="";S.recording=true;render();}
 
 async function micUp(){
  if(!S.recording)return;
- const onAsst=S.sc==="asst";
+ const onAsst=S.sc==="asst",from=S.sc;
  S.recording=false;if(onAsst)S.asstBusy=true;render();
  const blob=await REC.stop();
  const {text,conf,via}=await getTranscript(blob);
- S.liveText="";
+ micBusy=false;S.liveText="";
+ if(S.sc!==from){S.asstBusy=false;render();return;}   // she navigated away mid-capture
 
- /* ---- help flow mic: fill the field, do not route ---- */
- if(!onAsst){
+ /* ---- help flow mic (h2 only): fill the field, do not route ---- */
+ if(S.sc==="h2"){
   S.hBlob=blob;
-  if(text){ const f=S.vgField||"what"; S.hForm[f]=text; }
+  if(text){ const f=S.vgField||"what";
+   // do not silently discard typing: append rather than overwrite
+   S.hForm[f] = (!S.vgField && S.hForm[f] && S.hForm[f]!==text)
+     ? (S.hForm[f].trim()+" "+text) : text; }
   render();
   say(text?("आपने कहा — "+text):"आवाज़ रिकॉर्ड हो गई।",()=>{ if(S.vgQueue&&S.vgQueue.length) vgNext(); });
   return;
  }
 
+ /* ---- widow pension application ---- */
+ if(S.sc==="form"){
+  if(!text){render();say("मैंने कुछ सुना नहीं। फिर से बोलिए।");return;}
+  if(S.F&&S.F.phase==="confirm"){
+   const yn=parseYesNo(text);
+   if(yn===null){render();say("सिर्फ़ हाँ या ना कहिए।");return;}
+   formConfirm(yn);return;
+  }
+  formAnswer(text);return;
+ }
+ if(S.sc==="formResult"){
+  if(/भेज|भेजिए|हाँ/.test(text)){await formSend();return;}
+  render();say("भेजने के लिए कहिए — भेजिए।");return;
+ }
+ /* ---- spoken हाँ / ना for the lawyer offer, wherever the bar is showing ---- */
+ if(S.pendingForm){
+  const yn=parseYesNo(text);
+  if(yn===null){render();say("सिर्फ़ हाँ या ना कहिए।");return;}
+  S.pendingForm=false;
+  if(yn){formStart();} else {render();say("ठीक है। जब चाहें, कार्ड पर बोलकर अर्जी भरिए दबा दीजिए।");}
+  return;
+ }
+ if(S.pendingOffer && !onAsst){
+  const yn=parseYesNo(text);
+  if(yn===null){render();say("सिर्फ़ हाँ या ना कहिए।");return;}
+  await confirmOffer(yn);return;
+ }
+ if(!onAsst){ render(); return; }   // a mic on any other screen just records
+
  /* ---- assistant ---- */
+ if(S.confirmHeard){                     // low-confidence check, answered by voice
+  const yn=parseYesNo(text);
+  if(yn!==null){
+   const h=S.confirmHeard;S.confirmHeard=null;
+   if(yn){await handleTranscript(h.text,h.blob||S.lastBlob,true);}
+   else{push("app","ठीक है, फिर से बोलिए। इस बार थोड़ा धीरे।");S.asstBusy=false;render();
+    say("ठीक है, फिर से बोलिए। इस बार थोड़ा धीरे।");}
+   return;
+  }
+ }
+ if(S.pendingOffer){                     // offer still open on the assistant
+  const yn=parseYesNo(text);
+  if(yn!==null){await confirmOffer(yn);return;}
+ }
  if(!text){
   push("app","मैंने कुछ सुना नहीं। कोई बात नहीं — आपकी आवाज़ रिकॉर्ड हो गई है और सीधे वकील दीदी को जाएगी।");
   push("sys","कुछ सुनाई नहीं दिया → रिकॉर्डिंग इंसान को भेजी गई");
@@ -1295,7 +1936,7 @@ async function fillInbox(){
  const el=document.getElementById("inboxlist");if(!el)return;
  if(!all.length){el.innerHTML=`<div class="empty"><b>अभी कोई रिकॉर्डिंग नहीं</b>
    समुदाय से कोई बात आएगी तो यहाँ दिखेगी।<br><br>
-   <span style="font-size:12px">इस प्रोटोटाइप में कतार इसी फ़ोन में है।<br>
+   <span style="font-size:13.5px">इस प्रोटोटाइप में कतार इसी फ़ोन में है।<br>
    लॉग आउट कीजिए, समुदाय की तरफ़ से कुछ भेजिए, फिर यहाँ लौटिए।</span></div>`;return;}
  el.innerHTML=all.map(s=>{const c=CATS[s.type]||CATS.other;
   const t=new Date(s.created).toLocaleString("hi-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
@@ -1303,10 +1944,11 @@ async function fillInbox(){
    aria-label="${esc(c.t)}, ${esc(t)}">
    <span class="playbtn" aria-hidden="true">▶</span>
    <span style="flex:1"><span style="display:block;font-size:16px;font-weight:800">${esc(c.t)}</span>
-   <span style="display:block;font-size:12.5px;color:var(--ink2);font-weight:700;margin-top:2px">${esc(t)} · ${esc(s.district)}</span>
-   ${s.transcript?`<span style="display:block;font-size:13px;margin-top:4px;font-weight:600">${esc(s.transcript.slice(0,46))}${s.transcript.length>46?'…':''}</span>`:""}</span>
+   <span style="display:block;font-size:13.5px;color:var(--ink2);font-weight:700;margin-top:2px">${esc(t)} · ${esc(s.district)}</span>
+   ${s.transcript?`<span style="display:block;font-size:14px;margin-top:4px;font-weight:600">${esc(s.transcript.slice(0,46))}${s.transcript.length>46?'…':''}</span>`:""}</span>
    ${s.handled?`<span style="color:var(--ok);font-size:22px;font-weight:800">✓</span>`
-    :`<span class="chip ${s.urgency==='immediate'?'c':'g'}" style="margin:0">${s.urgency==='immediate'?'तुरंत':'नया'}</span>`}</button>`;}).join("");}
+    :`<span class="chip ${s.urgency==='immediate'?'c':s.urgency==='ready'?'l':'g'}" style="margin:0">${
+     s.urgency==='immediate'?'तुरंत':s.urgency==='ready'?'तैयार':'नया'}</span>`}</button>`;}).join("");}
 async function fillMine(){
  const all=(await DB.all().catch(()=>[])).sort((a,b)=>b.created-a.created);
  const el=document.getElementById("minelist");if(!el)return;
@@ -1318,13 +1960,22 @@ async function fillMine(){
    :s.status==="synced"?["भेज दी गई","var(--blue)"]:["फ़ोन में सुरक्षित — नेटवर्क आते ही जाएगी","var(--gold)"];
   return `<div class="card"><div class="chip c">${esc(c.chip)}</div>
    <div style="font-size:17px;font-weight:800;margin-top:2px">${esc(c.t)}</div>
-   <div style="font-size:12.5px;color:var(--ink2);font-weight:700;margin-top:3px">${esc(t)}</div>
+   <div style="font-size:13.5px;color:var(--ink2);font-weight:700;margin-top:3px">${esc(t)}</div>
    ${s.transcript?`<div style="font-size:14px;margin-top:7px;line-height:1.6;font-weight:600">${esc(s.transcript.slice(0,110))}${s.transcript.length>110?'…':''}</div>`:""}
    <div style="font-size:13.5px;font-weight:800;color:${st[1]};margin-top:8px">${esc(st[0])}</div></div>`;}).join("");}
 
 /* ════ AUDIO PLAYBACK (defender inbox) ════
    Object URL is created on entering subOne and revoked on leaving it. */
 let audioURL=null;
+/* Anything half-finished belongs to the screen that started it. Leaving abandons it,
+   except a return to the assistant, where an unanswered offer is still live. */
+function clearTransient(target){
+ if(target!=="asst"){S.pendingOffer=null;S.confirmHeard=null;}
+ if(target!=="h2"){S.vgQueue=null;S.vgField=null;}
+ if(target!=="schemeOne"){S.pendingForm=false;}
+ S.liveText="";
+}
+function stopAllTimers(){try{ASR.stop();}catch(e){}try{REC.stop();}catch(e){}micBusy=false;}
 function releaseAudio(){
  if(audioURL){ try{URL.revokeObjectURL(audioURL);}catch(e){} audioURL=null; }
 }
@@ -1350,9 +2001,9 @@ function togglePlay(){
 }
 
 /* ════ ROUTER ════ */
-const PUBLIC=["role","clogin","dlogin"];
+const PUBLIC=["intro","role","clogin","dlogin"];
 const DEF_ONLY=["dhome","inbox","subOne","dcases","dinc","train","modOne","refer"];
-const COM_ONLY=["h1","h2","h3","case","mine","sent"];
+const COM_ONLY=["h1","h2","h3","case","mine","sent","form","formResult"];
 let lastScreen=null;
 function render(){
  if(!S.user&&!PUBLIC.includes(S.sc))S.sc="role";
@@ -1361,6 +2012,8 @@ function render(){
  const out=(SC[S.sc]||SC.role)();
  document.getElementById("app").innerHTML=out.html;
  if(S.sc==="sent")badge();
+ if(S.sc==="slip")mountSlip((S.slipFrom||{ans:(S.F||{}).ans||{}}).ans,(S.slipFrom||{elig:S.elig}).elig);
+ if(S.sc!=="slip"&&S.slipFrom&&S.sc!=="subOne")S.slipFrom=null;
  if(out.load==="inbox")fillInbox();
  if(out.load==="mine")fillMine();
  const l=document.getElementById("asstlog");if(l)l.scrollTop=l.scrollHeight;
@@ -1379,10 +2032,17 @@ app.addEventListener("input",e=>{const t=e.target;
 app.addEventListener("click",async e=>{
  const t=e.target.closest("[data-act]");if(!t)return;
  const p=t.dataset.act.split(":"),a=p[0],a1=p[1],a2=p[2];
+ /* Listen mode: speak the control instead of firing it. Emergency is exempt —
+    the cost of an unwanted 112 tap is far lower than failing to reach it. */
+ if(S.hearMode && a!=="hearmode" && a!=="emergency"){
+  const label=t.getAttribute("aria-label")||t.textContent.trim();
+  if(label){TTS.stop();say(label);}
+  return;
+ }
  switch(a){
-  case "go": TTS.stop();releaseAudio();if(a1!=="asst")S.pendingOffer=null;
+  case "go": TTS.stop();releaseAudio();clearTransient(a1);
    if(a1==="asst"&&S.sc!=="asst")S.asst=[];S.backTo=null;S.sc=a1;render();break;
-  case "back": TTS.stop();releaseAudio();if(a1!=="asst")S.pendingOffer=null;S.backTo=null;
+  case "back": TTS.stop();releaseAudio();clearTransient(a1);S.backTo=null;
    if(a1==="h1"){S.sc="h1";}else if(a1==="h2"){S.sc="h2";}
    else if(a1==="dinc1"){S.dStep=1;S.sc="dinc";}
    else S.sc=a1;
@@ -1391,6 +2051,40 @@ app.addEventListener("click",async e=>{
   case "faq": S.openFaq=S.openFaq===+a1?null:+a1;lastScreen=null;render();break;
   case "tab": S.schTab=a1;lastScreen=null;render();break;
   case "replay": {const o=SC[S.sc]();if(o.speech)say(o.speech);break;}
+  case "intronext": {
+   const last=3;
+   if((S.introStep||0)>=last){ S.introStep=0; await markIntroSeen(); S.sc="role"; }
+   else S.introStep=(S.introStep||0)+1;
+   lastScreen=null;render();break;}
+  case "introskip": S.introStep=0;await markIntroSeen();S.sc="role";lastScreen=null;render();break;
+  case "introplay": S.introStep=0;S.sc="intro";lastScreen=null;render();break;
+  case "formyes": S.pendingForm=false;formStart();break;
+  case "formno":  S.pendingForm=false;lastScreen=null;render();
+   say("ठीक है। जब चाहें, कार्ड पर बोलकर अर्जी भरिए दबा दीजिए।");break;
+  case "fyes": formConfirm(true);break;
+  case "fno":  formConfirm(false);break;
+  case "fpick": {const f=fCur();if(!f)break;
+   S.F.ans[f.id]={value:a1==="yes",raw:a1==="yes"?"हाँ":"ना"};
+   S.F.phase="confirm";S.F.heard=a1==="yes"?"हाँ":"ना";S.F.tries=0;render();
+   say(f.rb+" — "+S.F.heard+"। सही है?");break;}
+  case "fman": {const f=fCur(),el=document.getElementById("fman");
+   if(!f||!el||!el.value.trim())break;
+   const t=el.value.trim();
+   if(f.type==="age"){const g=parseAge(t);S.F.ans[f.id]={value:g.raw,raw:g.raw,num:g.n};
+    S.F.heard=g.n?g.n+" साल":g.raw;}
+   else {S.F.ans[f.id]={value:t,raw:t};S.F.heard=t;}
+   S.F.phase="confirm";S.F.tries=0;render();say(f.rb+" — "+S.F.heard+"। सही है?");break;}
+  case "fsend": await formSend();break;
+  case "dslip": {const sb=S.openSub;if(!sb||!sb.formAns)break;
+   S.slipFrom={ans:sb.formAns,elig:sb.elig};S.sc="slip";lastScreen=null;render();break;}
+  case "print": {mountSlip((S.slipFrom||{ans:(S.F||{}).ans||{}}).ans,
+    (S.slipFrom||{elig:S.elig}).elig); setTimeout(()=>{try{window.print();}catch(e){}},80);break;}
+  case "hearmode": {
+   S.hearMode=!S.hearMode;lastScreen=null;render();
+   say(S.hearMode
+    ? "अब आप किसी भी चीज़ को छूकर सुन सकती हैं। कुछ होगा नहीं, सिर्फ़ बताऊँगी। बंद करने के लिए ऊपर कान वाला बटन दबाइए।"
+    : "ठीक है, अब पहले जैसा।");
+   break;}
   case "emergency": say("एक सौ बारह पर कॉल हो रहा है");try{location.href="tel:112";}catch(_){}break;
   case "num": {const i=S.pin.findIndex(x=>x==="");if(i<0)break;
    S.pin[i]=a1;say(a1);const b=document.getElementById("p"+i);if(b)b.value=a1;
@@ -1424,7 +2118,7 @@ app.addEventListener("click",async e=>{
    S.sc="sent";lastScreen=null;render();break;
   /* defender */
   case "sub": {const s=S.inbox.find(x=>x.id===a1);if(s){S.openSub=s;S.sc="subOne";lastScreen=null;render();}break;}
-  case "takeup": {const s=S.openSub;if(!s)break;s.handled=true;s.fellow="सुनीता";
+  case "takeup": {const s=S.openSub;if(!s)break;s.handled=true;s.fellow="रीना";
    await DB.put(s).catch(()=>{});S.points+=2;lastScreen=null;render();
    say("आपने यह मामला ले लिया। दो अंक मिले।");break;}
   case "dinc": S.dStep=1;S.dForm={what:"",where:"",when:"",who:"",witness:""};S.sc="dinc";lastScreen=null;render();break;
@@ -1463,6 +2157,7 @@ try{
 }catch(e){}
 
 TTS.init();
+DB.kvGet("seenIntro").then(v=>{ if(!v){ S.sc="intro"; render(); } }).catch(()=>{});
 DB.available().then(ok=>{if(!ok)console.warn("IndexedDB unavailable — submissions cannot be made durable");});
 render();
 </script>
