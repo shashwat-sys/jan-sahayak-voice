@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A8381F">
+<!-- lang="hi" makes Chrome offer to translate the page. The banner covers the
+     top of the frame during a screen recording, and an accidental accept would
+     turn the whole Hindi interface into machine English mid-take. -->
+<meta name="google" content="notranslate">
 <title>जन सहायक — Jan Sahayak</title>
 <style>
 :root{--ink:#121212;--paper:#FFFDF8;--line:#C9BFB4;--red:#B3261E;--brand:#A8381F;
@@ -94,6 +98,13 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 .fk{font-size:14px;color:var(--ink2);font-weight:700;min-width:118px}
 .fvv{flex:1;font-size:15px;font-weight:800;color:var(--ink)}
 /* ── printable slip. Hidden on screen; the only thing that prints. ── */
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.qchip{font:inherit;font-size:15px;font-weight:700;line-height:1.35;text-align:left;
+ padding:11px 14px;min-height:46px;border:2px solid var(--line);border-radius:13px;
+ background:var(--paper);color:var(--ink);cursor:pointer;flex:1 1 44%}
+.qchip:active{transform:scale(.98)}
+.qchip.on{border-color:var(--brand);background:var(--brandsoft);color:var(--brand)}
+.qchip:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 #slipsheet{display:none}
 @media print{
  /* Only the slip prints. Everything else in the document is hidden, and the
@@ -230,6 +241,7 @@ body{font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;backgr
 </style>
 </head>
 <body>
+<div id="setupcheck" class="note warn" hidden style="position:fixed;left:8px;right:8px;top:8px;z-index:9999;max-width:520px;margin:0 auto;font-size:13.5px;line-height:1.5;text-align:left"></div>
 
 <div class="pagehead">
   <div class="tag">Build for Bharat · voice-first legal aid</div>
@@ -341,28 +353,64 @@ const blobToB64=b=>new Promise((res,rej)=>{const f=new FileReader();
  f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=rej;f.readAsDataURL(b);});
 
 /* ════ TTS with watchdog ════ */
-const TTS={voice:null,ok:null,warned:false,
+const TTS={voice:null,ok:null,warned:false,spoke:false,
  init(){if(!("speechSynthesis" in window)){this.ok=false;return;}
   const pick=()=>{const vs=speechSynthesis.getVoices()||[];if(!vs.length)return;
    this.voice=vs.find(v=>v.lang==="hi-IN")||vs.find(v=>/^hi/.test(v.lang||""))||null;
-   this.ok=!!this.voice;if(!this.voice)this.warn("no-hindi-voice");};
+   this.ok=true;                       // speak regardless — see note above
+   if(!this.voice)this.warn("no-hindi-voice");};
   pick();speechSynthesis.onvoiceschanged=pick;},
- warn(w){if(this.warned)return;this.warned=true;const b=document.getElementById("ttsbanner");
+ clearWarn(){this.warned=false;const b=document.getElementById("ttsbanner");if(b)b.hidden=true;},
+ warn(w){if(this.warned||this.spoke)return;this.warned=true;const b=document.getElementById("ttsbanner");
   if(b){b.hidden=false;b.textContent=w==="no-hindi-voice"
    ?"⚠ इस फ़ोन में हिंदी आवाज़ नहीं है। लिखा हुआ पढ़ें या किसी से पूछें।"
    :"⚠ आवाज़ नहीं चल रही। लिखा हुआ पढ़ें।";}},
+ /* Unlocks Chrome's speech engine. Must run inside a real user gesture. */
+ prime(){
+  if(this.spoke||!("speechSynthesis" in window))return;
+  try{ speechSynthesis.resume();
+   const u=new SpeechSynthesisUtterance("\u00a0");
+   u.volume=0; u.rate=10; if(this.voice)u.voice=this.voice;
+   speechSynthesis.speak(u);
+  }catch(e){}
+ },
  speak(t,cb){const bar=document.getElementById("sbar");announce(t);
   if(this.ok===false||!t){cb&&cb();return;}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);
+  const spoken=speakable(t);          // strip marks the voice would read aloud
+  if(!spoken){cb&&cb();return;}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spoken);
    if(this.voice)u.voice=this.voice;u.lang="hi-IN";u.rate=.86;let st=false;
-   u.onstart=()=>{st=true;bar&&bar.classList.add("on");};
+   u.onstart=()=>{st=true;this.spoke=true;this.clearWarn();bar&&bar.classList.add("on");};
    u.onend=()=>{bar&&bar.classList.remove("on");cb&&cb();};
    u.onerror=()=>{bar&&bar.classList.remove("on");this.warn("error");cb&&cb();};
    speechSynthesis.speak(u);setTimeout(()=>{if(!st){this.warn("silent");cb&&cb();}},700);
   }catch(e){this.warn("error");cb&&cb();}},
  stop(){try{speechSynthesis.cancel();}catch(e){}const b=document.getElementById("sbar");b&&b.classList.remove("on");}};
+/* ──────────── SPOKEN-TEXT SANITISER ────────────
+   Hindi TTS voices read Latin punctuation out loud as words — a woman hears
+   "आपका नाम क्या है question mark". Devanagari marks sentences with the danda
+   (।), which every engine treats as a pause, not a word. So on-screen text
+   keeps normal punctuation and only the spoken copy is converted. Also joins
+   digit groups, since "1,100" is read as "one comma one hundred". */
+function speakable(t){
+ return String(t||"")
+  .replace(/₹\s*([\d,]+)/g,function(m,n){return n.replace(/,/g,"")+" रुपये";})
+  .replace(/(\d),(?=\d)/g,"$1")
+  .replace(/[?!]/g,"।")
+  .replace(/[,;:]/g,"।")
+  .replace(/[—–]/g," ")
+  .replace(/[·•]/g," ")
+  .replace(/…/g,"।")
+  .replace(/[“”‘’"'()\[\]{}\/\\|*#_<>=+~^@&%$]/g," ")
+  .replace(/\s-+\s/g," ")
+  .replace(/\s*।\s*/g,"। ")
+  .replace(/(।\s*)+/g,"। ")
+  .replace(/\s{2,}/g," ")
+  .trim();
+}
 function announce(t){const l=document.getElementById("live");if(l)l.textContent=t;}
 const say=(t,cb)=>TTS.speak(t,cb);
+const DEMO_URL=/[?&]demo=1\b/.test(location.search);   // ?demo=1 → skip to the result
 
 /* ════ SPEECH RECOGNITION — Web Speech API ════
    Runs alongside MediaRecorder so we get BOTH a live transcript and an audio
@@ -372,7 +420,7 @@ const say=(t,cb)=>TTS.speak(t,cb);
    or Bhojpuri, and because speech should not leave the country by default. */
 const ASR={
  supported:!!(window.SpeechRecognition||window.webkitSpeechRecognition),
- rec:null, final:"", interim:"", conf:0, running:false, onPartial:null,
+ rec:null, final:"", interim:"", conf:0, running:false, onPartial:null, onFinal:null,
  start(){
   if(!this.supported) return false;
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -393,8 +441,10 @@ const ASR={
     if(fin) this.final=(this.final+" "+fin).trim();
     this.interim=int;
     if(this.onPartial) this.onPartial((this.final+" "+this.interim).trim());
+    /* a final result arriving after stop() is the normal case here, not an edge */
+    if(fin && this.onFinal) this.onFinal();
    };
-   this.rec.onerror=e=>{ this.lastError=e.error; };
+   this.rec.onerror=e=>{ this.lastError=e.error; if(this.onFinal)this.onFinal(); };
    this.rec.onend=()=>{ this.running=false; };
    this.rec.start(); this.running=true; this.lastError=null;
    return true;
@@ -402,11 +452,17 @@ const ASR={
  },
  stop(){
   return new Promise(res=>{
-   if(!this.rec||!this.running){ return res({text:this.final.trim(),conf:this.conf}); }
-   const done=()=>res({text:(this.final+" "+this.interim).trim(),conf:this.conf});
-   this.rec.onend=()=>{ this.running=false; done(); };
-   try{ this.rec.stop(); }catch(e){ this.running=false; done(); }
-   setTimeout(()=>{ if(this.running){ this.running=false; done(); } },1200); // watchdog
+   if(!this.rec){ return res({text:this.final.trim(),conf:this.conf}); }
+   let settled=false;
+   const done=()=>{ if(settled)return; settled=true; this.running=false; this.onFinal=null;
+    res({text:(this.final+" "+this.interim).trim(),conf:this.conf}); };
+   this.onFinal=done;              // resolve the moment the result lands
+   this.rec.onend=()=>{
+    if((this.final+" "+this.interim).trim()) return done();
+    setTimeout(done,700);          // ended empty — the result may still be in flight
+   };
+   try{ this.rec.stop(); }catch(e){ done(); }
+   setTimeout(done,3500);          // hard cap: Chrome hangs outright now and then
   });
  }
 };
@@ -722,10 +778,29 @@ function parseYesNo(text){
 /* Hindi number words, enough for an age. Approximations are kept verbatim
    alongside the number, because "पचास के आसपास" is the honest answer and the
    counter clerk will want to see it. */
-const NUMWORDS={"शून्य":0,"एक":1,"दो":2,"तीन":3,"चार":4,"पाँच":5,"पांच":5,"छह":6,"छै":6,"सात":7,"आठ":8,"नौ":9,
- "दस":10,"ग्यारह":11,"बारह":12,"तेरह":13,"चौदह":14,"पंद्रह":15,"सोलह":16,"सत्रह":17,"अठारह":18,"उन्नीस":19,
- "बीस":20,"पच्चीस":25,"तीस":30,"पैंतीस":35,"चालीस":40,"पैंतालीस":45,"पचास":50,"पचपन":55,"साठ":60,
- "पैंसठ":65,"सत्तर":70,"पचहत्तर":75,"अस्सी":80,"पचासी":85,"नब्बे":90,"सौ":100};
+/* Hindi number words 1-100, with the spelling variants Chrome's hi-IN
+   recogniser actually returns. The old table held only round numbers and
+   teens, so a woman saying her real age — "छियालीस" — fell through to
+   "उमर साफ़ नहीं हो पाई" and lost her eligibility check. */
+const NUMWORDS={"एक":1,"दो":2,"तीन":3,"चार":4,"पाँच":5,"पांच":5,"छह":6,"छै":6,"छे":6,"सात":7,"आठ":8,"नौ":9,
+ "दस":10,"ग्यारह":11,"बारह":12,"तेरह":13,"चौदह":14,"पंद्रह":15,"पन्द्रह":15,"सोलह":16,"सत्रह":17,
+ "अठारह":18,"उन्नीस":19,"बीस":20,"इक्कीस":21,"इकीस":21,"बाईस":22,"बाइस":22,"तेईस":23,"तेइस":23,
+ "चौबीस":24,"पच्चीस":25,"छब्बीस":26,"सत्ताईस":27,"सताईस":27,"अट्ठाईस":28,"अठाईस":28,"उनतीस":29,
+ "तीस":30,"इकतीस":31,"बत्तीस":32,"तैंतीस":33,"तेंतीस":33,"चौंतीस":34,"चौतीस":34,"पैंतीस":35,
+ "पेंतीस":35,"छत्तीस":36,"सैंतीस":37,"सेंतीस":37,"अड़तीस":38,"अड़तीस":38,"उनतालीस":39,"चालीस":40,
+ "इकतालीस":41,"बयालीस":42,"बियालीस":42,"तैंतालीस":43,"तेंतालीस":43,"चौवालीस":44,"चवालीस":44,
+ "पैंतालीस":45,"पेंतालीस":45,"छियालीस":46,"छयालीस":46,"छिआलीस":46,"सैंतालीस":47,"सेंतालीस":47,
+ "अड़तालीस":48,"उनचास":49,"उंचास":49,"पचास":50,"इक्यावन":51,"इकावन":51,"बावन":52,"तिरेपन":53,
+ "तिरपन":53,"त्रेपन":53,"चौवन":54,"चवन":54,"पचपन":55,"छप्पन":56,"सत्तावन":57,"सतावन":57,
+ "अट्ठावन":58,"अठावन":58,"उनसठ":59,"साठ":60,"इकसठ":61,"बासठ":62,"तिरेसठ":63,"तिरसठ":63,
+ "चौंसठ":64,"चौसठ":64,"पैंसठ":65,"पेंसठ":65,"छियासठ":66,"सड़सठ":67,"सरसठ":67,"अड़सठ":68,
+ "उनहत्तर":69,"सत्तर":70,"इकहत्तर":71,"बहत्तर":72,"बाहत्तर":72,"तिहत्तर":73,"चौहत्तर":74,
+ "पचहत्तर":75,"छिहत्तर":76,"छियत्तर":76,"सतहत्तर":77,"सत्तहत्तर":77,"अठहत्तर":78,"उनासी":79,
+ "उन्यासी":79,"अस्सी":80,"इक्यासी":81,"इकासी":81,"बयासी":82,"बियासी":82,"तिरासी":83,"चौरासी":84,
+ "पचासी":85,"छियासी":86,"सत्तासी":87,"सतासी":87,"अठासी":88,"नवासी":89,"नब्बे":90,"इक्यानवे":91,
+ "इकानवे":91,"बानवे":92,"तिरानवे":93,"चौरानवे":94,"पचानवे":95,"छियानवे":96,"सत्तानवे":97,
+ "सतानवे":97,"अट्ठानवे":98,"अठानवे":98,"निन्यानवे":99,"नब्यानवे":99,"सौ":100};
+const NUMKEYS=Object.keys(NUMWORDS).sort((a,b)=>b.length-a.length);
 function parseAge(text){
  const raw=(text||"").trim();
  const d=raw.match(/\d{1,3}/);                       // digits win if present
@@ -733,7 +808,7 @@ function parseAge(text){
  const tk=tokenize(raw);
  for(const t of tk){ if(NUMWORDS[t]!==undefined){ const n=NUMWORDS[t];
    if(n>0&&n<120) return {n,raw}; } }
- for(const w in NUMWORDS){ if(raw.includes(w)){ const n=NUMWORDS[w];
+ for(const w of NUMKEYS){ if(raw.includes(w)){ const n=NUMWORDS[w];   // longest first
    if(n>0&&n<120) return {n,raw}; } }
  return {n:null,raw};                                // unreadable → defender checks
 }
@@ -830,6 +905,109 @@ function matchIntent(x){const f=(x||"").toLowerCase(),tk=tokenize(x);
  for(const it of INTENTS){const h=it.kw.reduce((n,k)=>n+kwScore(tk,f,k),0);if(h>b.score)b={intent:it,score:h};}
  return b;}
 
+/* ════════ WIDOW PENSION — QUESTIONS SHE ACTUALLY ASKS ════════
+   The app could collect an application but could not answer a single question
+   about the scheme: "कितना पैसा मिलेगा" matched nothing and was recorded and
+   posted to a human. A woman deciding whether the three-hour trip to the block
+   office is worth it needs the answer before she applies, not after.
+
+   Every answer below is written text, not model output. Where the fact is not
+   established it says so rather than inventing a figure:
+     • no income ceiling — only aggregator sites carry one
+     • no day-count for the service — no source gives the RTPS limit for it
+   The appeal windows ARE asserted: Bihar Right to Public Services Act 2011,
+   s.6(1) thirty days, s.6(3) sixty days, from the Act on rtpsappeal.bihar.gov.in */
+const PENSION_QA=[
+ {id:"amount", chip:"कितना पैसा मिलेगा?",
+  kw:["कितना","कितनी","पैसा","रुपया","रुपये","राशि","रकम","कितना पैसा","कितना मिलेगा","कितने रुपये"],
+  say:"लक्ष्मीबाई पेंशन में अभी हर महीने ग्यारह सौ रुपये मिलते हैं। जुलाई दो हज़ार पच्चीस में चार सौ से बढ़कर इतने हुए। "+
+      "पैसा सीधे आपके अपने बैंक खाते में आता है, किसी के हाथ में नहीं। "+
+      "दर सरकार बदल सकती है, इसलिए काउंटर पर एक बार पक्का कर लीजिए।"},
+
+ {id:"who", chip:"कौन ले सकती है?",
+  kw:["कौन","पात्र","पात्रता","योग्य","हक़दार","हकदार","उमर","उम्र","आय","कमाई",
+      "कौन ले सकती","मैं पात्र","मुझे मिलेगी","मिल सकती","क्या मुझे"],
+  say:"बिहार की कोई भी विधवा महिला। लक्ष्मीबाई पेंशन के लिए उमर अठारह साल से ऊपर होनी चाहिए। "+
+      "केंद्र वाली पेंशन के लिए उमर चालीस से उनासी के बीच हो, और परिवार बी पी एल सूची में हो। "+
+      "परिवार की आय की सीमा भी लागू होती है। उसका आँकड़ा मैं पक्का नहीं बता सकती, काउंटर पर पूछ लीजिए।"},
+
+ {id:"docs", chip:"कौन से कागज़ चाहिए?",
+  kw:["कागज़","कागज","कागजात","दस्तावेज","प्रमाण","सर्टिफिकेट","क्या लगेगा","क्या चाहिए","कौन से कागज़"],
+  say:"पाँच कागज़ चाहिए। पति का मृत्यु प्रमाण पत्र। आपका आधार। आपके अपने नाम का बैंक खाता। "+
+      "आवासीय प्रमाण। और एक फोटो। राशन कार्ड हो तो वह भी साथ रखिए। "+
+      "कोई कागज़ न हो तो भी अर्जी दीजिए। डिफेंडर दीदी वह कागज़ बनवाने में मदद करेंगी।"},
+
+ {id:"where", chip:"कहाँ जमा करनी है?",
+  kw:["कहाँ","कहा","जमा","दफ्तर","दफ़्तर","ऑफिस","काउंटर","प्रखंड","ब्लॉक","आरटीपीएस","किधर","कहाँ जमा","कहाँ जाना"],
+  say:"अर्जी प्रखंड कार्यालय के आर टी पी एस काउंटर पर जमा होती है। ऑनलाइन भी भेजी जा सकती है। "+
+      "अकेले जाना न पड़े तो आंगनवाड़ी सेविका या डिफेंडर दीदी साथ चल सकती हैं।"},
+
+ {id:"time", chip:"कितने दिन लगेंगे?",
+  kw:["कितने दिन","कब तक","कब मिलेगा","कब आएगा","देर","समय","महीना","कितना समय","कब"],
+  say:"जमा करते ही एक रसीद मिलेगी और उस पर एक नंबर होगा। वह रसीद सँभालकर रखिए, वही आपका सबूत है। "+
+      "कितने दिन लगेंगे यह काउंटर पर लिखा रहता है, वहीं पूछ लीजिए। "+
+      "तय समय से देर हो जाए तो चुप मत रहिए, आपको अपील का हक़ है।"},
+
+ {id:"refused", chip:"मना कर दें तो?",
+  kw:["मना","अस्वीकार","रिजेक्ट","इनकार","अपील","मना कर","मना कर दें","नहीं मिली","नहीं दिया",
+      "अपील कैसे","लौटा दिया","भगा दिया","मना हो"],
+  say:"मना करना आख़िरी बात नहीं है। आर टी पी एस कानून के तहत अपील आपका हक़ है। "+
+      "पहली अपील तीस दिन के अंदर करनी होती है, मना होने की तारीख़ से या तय समय बीत जाने से। "+
+      "बात फिर भी न बने तो दूसरी अपील साठ दिन के अंदर। "+
+      "एक बात ध्यान रखिए — मना किया है तो लिखित में माँगिए। बिना कागज़ के अपील कठिन हो जाती है। "+
+      "डिफेंडर दीदी अपील लिख देंगी।"},
+
+ {id:"diff", chip:"राज्य और केंद्र में फ़र्क?",
+  kw:["फर्क","फ़र्क","अंतर","दोनों","राज्य","केंद्र","केन्द्र","इंदिरा","लक्ष्मीबाई","दो पेंशन","एक साथ"],
+  say:"दो अलग पेंशन हैं और दोनों एक साथ मिल सकती हैं। "+
+      "लक्ष्मीबाई राज्य की है, उमर अठारह से ऊपर। "+
+      "इंदिरा गांधी राष्ट्रीय विधवा पेंशन केंद्र की है, उमर चालीस से उनासी और बी पी एल ज़रूरी। "+
+      "केंद्र का हिस्सा राज्य की राशि के साथ जुड़कर आता है। अस्सी साल के बाद यह वृद्धा पेंशन में बदल जाती है।"},
+
+ {id:"status", chip:"पैसा नहीं आ रहा",
+  kw:["नहीं आया","नहीं आ रहा","रुक गया","बंद हो गया","पेंशन बंद","बंद हो","खाते में नहीं",
+      "स्थिति","स्टेटस","पता करें","बंद"],
+  say:"तीन बातें जाँचिए। एक, बैंक खाता आधार से जुड़ा है या नहीं। "+
+      "दो, खाता आपके अपने नाम का है या नहीं। तीन, अर्जी स्वीकृत हुई या नहीं। "+
+      "रसीद का नंबर लेकर प्रखंड कार्यालय जाइए। फिर भी न बने तो डिफेंडर दीदी को बताइए, वे लिखकर पूछेंगी।"},
+
+ {id:"how", chip:"अर्जी कैसे दूँ?",
+  kw:["कैसे","अर्जी","आवेदन","फॉर्म","भरना","भरवा","अप्लाई","कैसे दूँ","कैसे भरें","शुरू"],
+  say:"मैं अभी यहीं आपकी अर्जी भरवा सकती हूँ। एक-एक करके सवाल पूछूँगी, आप बोलकर जवाब दीजिए। "+
+      "आख़िर में भरी हुई अर्जी छापने लायक मिल जाएगी, जिसे आप काउंटर पर ले जा सकती हैं।",
+  askForm:true}
+];
+
+function matchPensionQ(x){
+ const f=(x||"").toLowerCase(), tk=tokenize(x);
+ if(!tk.length) return {qa:null,score:0};
+ let b={qa:null,score:0};
+ for(const q of PENSION_QA){
+  const h=q.kw.reduce((n,k)=>n+kwScore(tk,f,k),0);
+  if(h>b.score) b={qa:q,score:h};
+ }
+ return b;
+}
+/* Tappable versions of the same questions, for anyone the recogniser fails. */
+function QCHIPS(active){
+ return `<div class="qchips" role="group" aria-label="विधवा पेंशन के बारे में सवाल">`+
+  PENSION_QA.map(q=>`<button class="qchip${active===q.id?" on":""}" data-act="pq:${q.id}"
+    aria-label="${esc(q.chip)}">${esc(q.chip)}</button>`).join("")+`</div>`;
+}
+
+/* Answer one pension question: speak it, show it, and keep her in the scheme.
+   On the assistant it lands in the conversation; anywhere else it opens the
+   full scheme page with the answer at the top, so she never loses the thread. */
+function answerPensionQ(qa){
+ if(!qa) return;
+ S.lastQA=qa.id;
+ if(qa.askForm){ S.pendingForm=true; }
+ if(S.sc==="asst"){ push("app",qa.say); }
+ else { S.sc="pension"; }
+ S.asstBusy=false; lastScreen=null; render();
+ say(qa.say);
+}
+
 /* ════ QUEUE ════ */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 async function submitMatter(o){
@@ -871,7 +1049,7 @@ function fresh(){return{sc:"role",user:null,district:"Purnia",pin:["","","",""],
  asst:[],asstBusy:false,recording:false,micError:null,pendingOffer:null,
  hearMode:false,seenIntro:false,introStep:0,pendingForm:false,openingBlob:null,
  F:null,                      // widow pension application, null until started
- elig:null,slipFrom:null,
+ elig:null,slipFrom:null,lastQA:null,
  liveText:"",asrWarned:false,confirmHeard:null,vgField:null,vgQueue:null,showDemo:false,lastBlob:null,
  hStep:1,hCat:null,hForm:{what:"",where:"",when:"",witness:""},hBlob:null,
  lastSubmission:null,cPage:0,schTab:"central",openItem:null,backTo:null,openFaq:null,
@@ -1019,6 +1197,9 @@ role:()=>({speech:"नमस्ते। आप कौन हैं? मदद �
   <button class="listen" style="border-style:solid;border-color:var(--line);background:transparent;margin-top:8px"
    data-act="introplay" aria-label="पहले समझाइए — यह ऐप कैसे चलता है">
    <span style="color:var(--ink2);font-size:15px">पहले समझाइए — यह कैसे चलता है</span></button>
+  <button class="listen" style="border-style:dashed;border-color:var(--line);background:transparent;margin-top:8px"
+   data-act="demo" aria-label="Demo: see the widow pension result with sample answers, no microphone needed">
+   <span style="color:var(--ink2);font-size:13.5px">Demo — widow pension result, no mic needed</span></button>
   </div>${EDOCK()}`}),
 
 clogin:()=>({speech:"अपना चार अंकों का कोड डालिए। कोड नहीं है तो नीचे वाला बटन दबाकर बिना कोड के मदद लीजिए।",
@@ -1048,6 +1229,9 @@ home:()=>({speech:"आप क्या करना चाहते हैं? �
   <button class="choice" data-act="go:case" aria-label="मेरा मामला">
    <span class="cicon">${I.file()}</span>
    <span><span class="cmain">मेरा मामला</span><span class="csub">कहाँ तक पहुँचा, क्या कागज़ चाहिए</span></span></button>
+  <button class="choice" data-act="go:pension" aria-label="विधवा पेंशन — जानिए और अर्जी दीजिए">
+   <span class="cicon">${I.file('var(--ok)')}</span>
+   <span><span class="cmain">विधवा पेंशन</span><span class="csub">पूछिए, समझिए, और बोलकर अर्जी दीजिए</span></span></button>
   <button class="choice" data-act="go:know" aria-label="मुझे जानना है">
    <span class="cicon">${I.book()}</span>
    <span><span class="cmain">मुझे जानना है</span><span class="csub">हक़, योजनाएँ, नंबर, ऋण</span></span></button>
@@ -1056,6 +1240,9 @@ home:()=>({speech:"आप क्या करना चाहते हैं? �
 
 /* ── widow pension application ── */
 form:()=>{const F=S.F||{i:0,ans:{},phase:"ask"},f=fCur()||FORM_FIELDS[0];
+ /* typing panel: she asked for it, two tries failed, or this browser cannot
+    recognise speech at all (Firefox, Safari, Chrome with no network) */
+ const fb=F.phase==="fallback"||(F.phase==="ask"&&!ASR.supported);
  const total=FORM_FIELDS.length, done=Math.min(F.i,total), pct=Math.round(done/total*100);
  const filled=FORM_FIELDS.filter(x=>F.ans[x.id]!==undefined);
  return{speech:null,
@@ -1078,9 +1265,11 @@ form:()=>{const F=S.F||{i:0,ans:{},phase:"ask"},f=fCur()||FORM_FIELDS[0];
        <div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:5px">अभी यह बताइए</div>
        <div style="font-size:22px;font-weight:800;line-height:1.45">${esc(f.q)}</div>
        ${f.optional?`<div style="font-size:14px;color:var(--ok);font-weight:700;margin-top:7px">बताना ज़रूरी नहीं — "छोड़िए" कहिए</div>`:""}
-      </div>`}
+      </div>
+      ${fb?"":`<button class="bigbtn ghost" style="margin:11px 0 0;font-size:17px"
+          data-act="ftype" aria-label="बोलने के बजाय लिखकर बताइए">लिखकर बताइए</button>`}`}
 
-   ${F.phase==="fallback"?`
+   ${fb?`
     <div class="note warn"><strong>बोलकर नहीं हो पा रहा?</strong><br>नीचे लिखकर या बटन दबाकर बता दीजिए।</div>
     ${f.type==="yesno"
      ?`<div style="display:flex;gap:9px;margin-bottom:11px">
@@ -1088,12 +1277,14 @@ form:()=>{const F=S.F||{i:0,ans:{},phase:"ask"},f=fCur()||FORM_FIELDS[0];
         <button class="bigbtn ghost" style="margin:0" data-act="fpick:no">ना</button></div>`
      :`<input class="fld" id="fman" aria-label="${esc(f.rb)}" maxlength="120"
          value="${esc((F.ans[f.id]&&F.ans[f.id].raw)||"")}" placeholder="${esc(f.rb)}">
-       <button class="bigbtn" style="margin:0 0 11px" data-act="fman">यही लिखा है</button>`}`:""}
+       <button class="bigbtn" style="margin:0 0 11px" data-act="fman">यही लिखा है</button>`}
+    ${ASR.supported?`<button class="bigbtn ghost" style="margin:0 0 11px;font-size:16px"
+        data-act="fvoice" aria-label="बोलकर बताने पर लौटिए">बोलकर बताना है</button>`:""}`:""}
 
    ${S.micError?`<div class="note bad">${esc(S.micError)}</div>`:""}
    <div class="micdock">
     <div class="michint">${S.recording?("सुन रही हूँ… "+esc((S.liveText||"").slice(0,40))):
-      S.asstBusy?"समझ रही हूँ…":"दबाकर रखिए और बोलिए"}</div>
+      S.asstBusy?"समझ रही हूँ… एक पल":"दबाकर रखिए और बोलिए"}</div>
     ${S.recording?`<div class="wave" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(i=>`<i style="animation-delay:${i*.09}s"></i>`).join("")}</div>`:""}
     <button class="micbig ${S.recording?'rec':''}" id="micbtn" ${S.asstBusy?"disabled":""}
      aria-label="दबाकर रखिए और जवाब बोलिए">${I.mic('#fff',54)}</button>
@@ -1109,8 +1300,9 @@ form:()=>{const F=S.F||{i:0,ans:{},phase:"ask"},f=fCur()||FORM_FIELDS[0];
 },
 
 formResult:()=>{const e=S.elig||{eligible:[],reasons:[],missing:[]};
+ const DEMOBAR=S.demo?`<div class="note warn" style="margin-bottom:11px"><strong>DEMO</strong> — नमूना जानकारी (कमला देवी)। यह किसी की असली अर्जी नहीं है।</div>`:"";
  return{speech:eligSpeech(e,(S.F||{}).ans||{}),
-  html:hdr("नतीजा","form")+`<div class="body scroll">
+  html:hdr("नतीजा","form")+`<div class="body scroll">${DEMOBAR}
    <div class="card" style="border-color:${e.ready?'var(--ok)':'var(--gold)'};
      background:${e.ready?'#E9F3EA':'#FFF4E0'}">
     <div style="font-size:14px;font-weight:800;color:${e.ready?'var(--ok)':'#6B5416'}">
@@ -1144,6 +1336,7 @@ slip:()=>{const src=S.slipFrom||{ans:(S.F||{}).ans||{},elig:S.elig};
  const e=src.elig||{eligible:[],missing:[]};
  return{speech:"यह आपकी भरी हुई अर्जी है। छापने के लिए नीचे का बटन दबाइए। आधार और बैंक खाते की जगह जानबूझकर खाली है — वह काउंटर पर भरी जाएगी।",
   html:hdr("भरी हुई अर्जी",S.slipFrom?"subOne":"formResult")+`<div class="body scroll">
+   ${S.demo?`<div class="note warn"><strong>DEMO</strong> — नमूना अर्जी। किसी असली व्यक्ति की नहीं।</div>`:""}
    <div class="note"><strong>यह क्या है</strong><br>
     आपके जवाबों से बनी, पहले से भरी हुई अर्जी। इसे छापकर RTPS काउंटर पर ले जाइए।
     आधार और बैंक खाते की जगह खाली है — वह वहीं भरी जाएगी।</div>
@@ -1160,6 +1353,77 @@ slip:()=>{const src=S.slipFrom||{ans:(S.F||{}).ans||{},elig:S.elig};
      ${e.missing.map(m=>esc(m.what)).join(" · ")}</div>`:""}
    <button class="bigbtn" data-act="print">🖨 छापिए / PDF</button>
    ${LISTEN()}</div>${EDOCK()}`};
+},
+
+/* ── WIDOW PENSION: the whole scheme on one page, and the place questions are
+      answered. Everything here is written text from the rules above, spoken on
+      request. What is not established is marked as not established rather than
+      filled in with a plausible number. ── */
+pension:()=>{
+ const qa=S.lastQA?PENSION_QA.find(q=>q.id===S.lastQA):null;
+ const R=SCHEME_RULES;
+ return{speech:qa?null:"विधवा पेंशन की पूरी जानकारी। नीचे के सवालों में से कोई दबाइए, या माइक दबाकर अपना सवाल पूछिए। अर्जी भी यहीं से भर सकती हैं।",
+ html:hdr("विधवा पेंशन","home")+`<div class="body scroll">
+  ${FORMBAR()}
+  ${qa?`<div class="card" style="border-color:var(--brand);background:var(--brandsoft)">
+     <div style="font-size:14px;font-weight:800;color:var(--brand);margin-bottom:5px">${esc(qa.chip)}</div>
+     <div style="font-size:17px;line-height:1.85;font-weight:600">${esc(qa.say)}</div>
+     <button class="listen" style="margin-top:10px;border-style:solid;border-color:var(--brand);background:transparent"
+      data-act="pq:${esc(qa.id)}" aria-label="यह जवाब फिर से सुनिए">
+      <span style="color:var(--brand);font-size:15px;font-weight:800">फिर से सुनिए</span></button>
+    </div>`
+   :`<div class="note"><strong>यह क्या है</strong><br>
+     पति के बाद हर महीने मिलने वाली पेंशन। यह ख़ैरात नहीं, आपका हक़ है।
+     दो योजनाएँ हैं और दोनों एक साथ मिल सकती हैं।</div>`}
+
+  <div style="font-size:15px;font-weight:800;color:var(--ink2);margin:4px 0 8px">नीचे कुछ भी दबाकर जवाब सुनिए</div>
+  ${QCHIPS(S.lastQA)}
+
+  <button class="bigbtn ok" style="margin:14px 0 4px" data-act="formyes"
+   aria-label="बोलकर अर्जी भरिए">बोलकर अर्जी भरिए</button>
+  <div style="display:flex;align-items:center;gap:11px;margin:10px 0 14px">
+   <button class="micbig" id="micbtn" style="width:62px;height:62px;border-width:4px"
+    aria-label="दबाकर रखिए और अपना सवाल पूछिए">${I.mic('#fff',30)}</button>
+   <span style="flex:1;font-size:14.5px;font-weight:700;color:var(--ink2)">
+    ${S.recording?("सुन रही हूँ… "+esc((S.liveText||"").slice(0,30))):"या माइक दबाकर अपना सवाल पूछिए"}</span></div>
+
+  <div class="card soft">
+   <div style="font-size:15px;font-weight:800;margin-bottom:9px">दोनों योजनाएँ</div>
+   <div class="card" style="padding:11px;margin:0 0 9px">
+    <div style="font-size:15.5px;font-weight:800;color:var(--brand)">${esc(R.state.name)}</div>
+    <div class="frow"><span class="fk">कितना</span><span class="fvv">${esc(R.state.amount)}</span></div>
+    <div class="frow"><span class="fk">उमर</span><span class="fvv">${R.state.minAge} साल से ऊपर</span></div>
+    <div class="frow"><span class="fk">आय</span><span class="fvv">${esc(R.state.incomeLimit)}</span></div>
+   </div>
+   <div class="card" style="padding:11px;margin:0">
+    <div style="font-size:15.5px;font-weight:800;color:var(--blue)">${esc(R.central.name)}</div>
+    <div class="frow"><span class="fk">कितना</span><span class="fvv">${esc(R.central.amount)}</span></div>
+    <div class="frow"><span class="fk">उमर</span><span class="fvv">${R.central.minAge} से ${R.central.maxAge} साल</span></div>
+    <div class="frow"><span class="fk">शर्त</span><span class="fvv">परिवार BPL सूची में</span></div>
+   </div>
+  </div>
+
+  <div class="card soft">
+   <div style="font-size:15px;font-weight:800;margin-bottom:7px">कौन से कागज़</div>
+   ${["पति का मृत्यु प्रमाण पत्र","आपका आधार","आपके अपने नाम का बैंक खाता","आवासीय प्रमाण","एक फोटो"]
+     .map(d=>`<div style="font-size:15px;padding:3px 0;display:flex;gap:8px">
+       <span style="color:var(--ok);font-weight:800">✓</span>${esc(d)}</div>`).join("")}
+   <div class="note" style="margin:9px 0 0;font-size:14px">राशन कार्ड हो तो साथ रखिए।
+    कोई कागज़ न हो तो भी अर्जी दीजिए — डिफेंडर दीदी बनवाने में मदद करेंगी।</div>
+  </div>
+
+  <div class="note"><strong>कहाँ जमा होगी</strong><br>
+   प्रखंड कार्यालय का RTPS काउंटर · या serviceonline.bihar.gov.in<br>
+   रसीद ज़रूर लीजिए और सँभालकर रखिए। उस पर जो नंबर है, वही आपका सबूत है।</div>
+
+  <div class="note warn"><strong>मना कर दें, या देर हो जाए तो</strong><br>
+   लोक सेवाओं का अधिकार अधिनियम, 2011 के तहत अपील आपका हक़ है।<br>
+   <strong>पहली अपील</strong> — 30 दिन के अंदर, मना होने या तय समय बीतने की तारीख़ से।<br>
+   <strong>दूसरी अपील</strong> — 60 दिन के अंदर, पहली अपील के आदेश से।<br>
+   मना किया गया हो तो लिखित में माँगिए। बिना कागज़ के अपील कठिन हो जाती है।</div>
+
+  <button class="bigbtn" data-act="hcatgo:scheme">इसमें डिफेंडर दीदी की मदद चाहिए</button>
+  ${LISTEN()}</div>${DOCK()}`};
 },
 
 /* ── voice assistant ── */
@@ -1183,6 +1447,7 @@ asst:()=>{const log=S.asst.length?S.asst:[{who:"app",
     `<div class="bub ${esc(m.who)}">${esc(m.text)}${m.note?`<small>${esc(m.note)}</small>`:""}</div>`).join("")}
     ${S.recording?`<div class="bub me" style="opacity:.6" id="livebub"><span id="livetext">${esc(S.liveText)}</span></div>`:""}</div>
    ${chips}
+   ${(S.lastQA||S.pendingForm)?QCHIPS(S.lastQA):""}
    <div class="micdock">${S.micError?`<div class="note bad" style="margin:0 0 4px">${esc(S.micError)}</div>`:""}
     <div class="michint">${S.recording?"सुन रही हूँ…":S.asstBusy?"समझ रही हूँ…":"दबाकर रखिए और बोलिए"}</div>
     ${S.recording?`<div class="wave" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(i=>`<i style="animation-delay:${i*.09}s"></i>`).join("")}</div>`:""}
@@ -1267,6 +1532,7 @@ sent:()=>{const d=S.lastSubmission||{},f=FELLOW[S.district],on=navigator.onLine;
   <div class="note" style="text-align:left">${esc(sub)}</div>
   <div class="note warn" style="text-align:left;font-size:14px">इस प्रोटोटाइप में आपकी बात इसी फ़ोन में रखी है।
    असली ऐप में यह जनमन के सर्वर पर जाएगी।</div>
+  ${(S.F&&S.F.done)?`<button class="bigbtn" data-act="go:slip">📄 भरी हुई अर्जी देखिए / छापिए</button>`:""}
   <button class="bigbtn ghost" data-act="go:mine">मेरी भेजी बातें देखिए</button>
   ${LISTEN()}</div>${DOCK()}`};},
 
@@ -1459,8 +1725,10 @@ subOne:()=>{const s=S.openSub;if(!s)return SC.inbox();
      ${s.elig.reasons.length?"<br>"+esc(s.elig.reasons.join(" ")):""}</div>`:""}
    <button class="bigbtn" style="margin-top:11px" data-act="dslip">📄 स्लिप देखिए / छापिए</button>
   </div>`:""}
-  ${s.transcript?`<div class="card"><div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:6px">उन्होंने क्या कहा</div>
-   <div style="font-size:16px;line-height:1.8;font-weight:600">${esc(s.transcript)}</div></div>`:""}
+  ${s.transcript?`<div class="card"><div style="font-size:14px;font-weight:800;color:var(--ink2);margin-bottom:6px">मशीन ने जो समझा</div>
+   <div style="font-size:16px;line-height:1.8;font-weight:600">${esc(s.transcript)}</div>
+   <div class="note warn" style="margin:9px 0 0;font-size:13.5px">यह मशीन का अनुमान है, उनके शब्द नहीं।
+    मैथिली, सुरजापुरी और भोजपुरी के लिए कोई मॉडल नहीं है — नाम, जगह और तारीख़ ऊपर की रिकॉर्डिंग सुनकर ही पक्की कीजिए।</div></div>`:""}
   ${(s.where||s.when||s.witness)?`<div class="card soft">
    ${s.where?`<div style="font-size:14px;padding:3px 0"><strong>कहाँ:</strong> ${esc(s.where)}</div>`:""}
    ${s.when?`<div style="font-size:14px;padding:3px 0"><strong>कब:</strong> ${esc(s.when)}</div>`:""}
@@ -1567,7 +1835,30 @@ refer:()=>({speech:"नया डिफेंडर जोड़िए। अप
    One question at a time. She answers, it is read back, she confirms.
    Two failed tries drop to typing or buttons rather than looping.
    "पीछे" / "फिर से" / "छोड़िए" work at any point. */
+const DEMO_ANS={
+ name:{value:"कमला देवी",raw:"कमला देवी"},
+ husband:{value:"रामदेव पासवान",raw:"रामदेव पासवान"},
+ age:{value:"46",raw:"छियालीस",num:46},
+ death:{value:"दो साल पहले",raw:"दो साल पहले"},
+ village:{value:"सिपाही टोला, कसबा",raw:"सिपाही टोला कसबा"},
+ district:{value:"पूर्णिया",raw:"पूर्णिया"},
+ category:{value:"अनुसूचित जाति",raw:"अनुसूचित जाति"},
+ ration:{value:true,raw:"हाँ"}, rationType:{value:"लाल कार्ड",raw:"लाल कार्ड"},
+ bank:{value:true,raw:"हाँ"}, aadhaar:{value:true,raw:"हाँ"},
+ deathcert:{value:false,raw:"ना"},        // left missing on purpose: shows the
+ mobile:{value:"",raw:"",skipped:true}    // "these papers are needed" screen
+};
+function demoRun(){
+ if(!S.user) S.user={role:"community",anon:true};   // render() bounces to role otherwise
+ S.demo=true;
+ S.F={i:FORM_FIELDS.length,ans:JSON.parse(JSON.stringify(DEMO_ANS)),
+      phase:"summary",tries:0,sub:false,done:true};
+ S.elig=checkEligibility(S.F.ans);
+ S.sc="formResult";lastScreen=null;render();
+ say("यह डेमो है। नमूना जानकारी भरी हुई है — कमला देवी। "+eligSpeech(S.elig,S.F.ans));
+}
 function formStart(){
+ S.demo=false;
  S.F={i:0,ans:{},phase:"intro",tries:0,sub:false,done:false};
  S.sc="form";lastScreen=null;render();
  say("ठीक है। मैं एक-एक करके पूछूँगी। यह जानकारी सिर्फ़ आपकी अर्जी के लिए है। "+
@@ -1580,6 +1871,15 @@ function formAsk(){ const f=fCur(); if(!f) return; say(f.q); }
 
 function formAnswer(text){
  const F=S.F,f=fCur(); if(!F||!f) return;
+ if(!String(text||"").trim()){          // nothing came back — never store a blank
+  F.tries=(F.tries||0)+1;
+  if(F.tries>=2) F.phase="fallback";
+  render();
+  say(F.tries>=2 ? "अब भी नहीं सुन पाई। नीचे लिखकर या बटन दबाकर बता दीजिए।"
+                 : "माफ़ कीजिए, मैं सुन नहीं पाई। माइक दबाकर थोड़ा और देर तक बोलिए।",
+      ()=>{ if(F.tries<2) formAsk(); });
+  return;
+ }
  const cmd=parseCommand(text);
  if(cmd==="repeat"){ formAsk(); return; }
  if(cmd==="back"){
@@ -1746,6 +2046,13 @@ async function handleTranscript(tr,blob,skipEcho){
  if(blob)S.lastBlob=blob;   // her voice must reach the defender
  const {intent,score}=matchIntent(tr);
  if(tr&&!skipEcho)push("me",tr,"आपने कहा");   // already echoed on the confirm path
+ /* A question about the pension outranks the topic intent that shares its
+    words: "विधवा पेंशन में कितना मिलता है" used to match widow and reply
+    "shall I fill your application?", which answers nothing she asked. */
+ const pq0=matchPensionQ(tr);
+ const inPension=S.pendingForm||!!S.lastQA||S.sc==="pension";
+ if(pq0.qa && pq0.score>0 && (inPension ? pq0.score>=score : pq0.score>score)){
+  answerPensionQ(pq0.qa); return; }
  if(!intent||score===0){
   push("app","मैं ठीक से समझ नहीं पाई। कोई बात नहीं — आपकी पूरी बात रिकॉर्ड करके सीधे वकील दीदी को भेज रही हूँ।");
   push("sys","मशीन ने नहीं समझा → इंसान को भेजा जा रहा है");
@@ -1799,7 +2106,7 @@ async function getTranscript(blob){
 let micBusy=false;
 async function micDown(){
  if(micBusy||S.recording||S.asstBusy)return;
- micBusy=true;TTS.stop();
+ micBusy=true;TTS.stop();TTS.prime();      // this is a real gesture: unlock speech
  if(!await REC.start()){
   S.micError=REC.err==="NotAllowedError"
    ?"माइक की अनुमति नहीं मिली। फ़ोन की सेटिंग में माइक चालू कीजिए — या नीचे लिखकर बता दीजिए, वह भी चलेगा।"
@@ -1823,10 +2130,10 @@ async function micDown(){
 async function micUp(){
  if(!S.recording)return;
  const onAsst=S.sc==="asst",from=S.sc;
- S.recording=false;if(onAsst)S.asstBusy=true;render();
+ S.recording=false;S.asstBusy=true;render();   // "समझ रही हूँ…" on every screen
  const blob=await REC.stop();
  const {text,conf,via}=await getTranscript(blob);
- micBusy=false;S.liveText="";
+ micBusy=false;S.liveText="";if(!onAsst)S.asstBusy=false;
  if(S.sc!==from){S.asstBusy=false;render();return;}   // she navigated away mid-capture
 
  /* ---- help flow mic (h2 only): fill the field, do not route ---- */
@@ -1846,7 +2153,9 @@ async function micUp(){
   if(!text){render();say("मैंने कुछ सुना नहीं। फिर से बोलिए।");return;}
   if(S.F&&S.F.phase==="confirm"){
    const yn=parseYesNo(text);
-   if(yn===null){render();say("सिर्फ़ हाँ या ना कहिए।");return;}
+   if(yn===null){render();
+    say(text?"सिर्फ़ हाँ या ना कहिए।":"मैं सुन नहीं पाई। हाँ या ना कहिए, या नीचे का बटन दबाइए।");
+    return;}
    formConfirm(yn);return;
   }
   formAnswer(text);return;
@@ -1858,7 +2167,11 @@ async function micUp(){
  /* ---- spoken हाँ / ना for the lawyer offer, wherever the bar is showing ---- */
  if(S.pendingForm){
   const yn=parseYesNo(text);
-  if(yn===null){render();say("सिर्फ़ हाँ या ना कहिए।");return;}
+  /* She is being asked to commit to a 12-question form. This is exactly when
+     she asks what it is worth, and the old code answered "just say yes or no". */
+  if(yn===null){ const pq=matchPensionQ(text);
+   if(pq.qa && pq.score>0){ answerPensionQ(pq.qa); return; } }
+  if(yn===null){render();say("सवाल पूछना हो तो पूछिए, या हाँ या ना कहिए।");return;}
   S.pendingForm=false;
   if(yn){formStart();} else {render();say("ठीक है। जब चाहें, कार्ड पर बोलकर अर्जी भरिए दबा दीजिए।");}
   return;
@@ -1867,6 +2180,17 @@ async function micUp(){
   const yn=parseYesNo(text);
   if(yn===null){render();say("सिर्फ़ हाँ या ना कहिए।");return;}
   await confirmOffer(yn);return;
+ }
+ /* ---- the scheme page: her own question, answered here ---- */
+ if(S.sc==="pension"){
+  const pq=matchPensionQ(text);
+  if(pq.qa && pq.score>0){ answerPensionQ(pq.qa); return; }
+  render();
+  /* Below the floor it does not guess at a pension question — a wrong answer
+     about money or documents sends her to the counter for nothing. */
+  say(text ? "यह मैं पक्का नहीं बता सकती। नीचे के सवालों में से कोई दबाइए, या डिफेंडर दीदी से पूछ लीजिए।"
+           : "मैंने कुछ सुना नहीं। फिर से बोलिए, या नीचे का कोई सवाल दबाइए।");
+  return;
  }
  if(!onAsst){ render(); return; }   // a mic on any other screen just records
 
@@ -2003,7 +2327,7 @@ function togglePlay(){
 /* ════ ROUTER ════ */
 const PUBLIC=["intro","role","clogin","dlogin"];
 const DEF_ONLY=["dhome","inbox","subOne","dcases","dinc","train","modOne","refer"];
-const COM_ONLY=["h1","h2","h3","case","mine","sent","form","formResult"];
+const COM_ONLY=["h1","h2","h3","case","mine","sent","form","formResult","pension"];
 let lastScreen=null;
 function render(){
  if(!S.user&&!PUBLIC.includes(S.sc))S.sc="role";
@@ -2041,6 +2365,8 @@ app.addEventListener("click",async e=>{
  }
  switch(a){
   case "go": TTS.stop();releaseAudio();clearTransient(a1);
+   if(a1!=="slip"&&a1!=="formResult"&&a1!=="sent")S.demo=false;
+   if(a1==="pension")S.lastQA=null;
    if(a1==="asst"&&S.sc!=="asst")S.asst=[];S.backTo=null;S.sc=a1;render();break;
   case "back": TTS.stop();releaseAudio();clearTransient(a1);S.backTo=null;
    if(a1==="h1"){S.sc="h1";}else if(a1==="h2"){S.sc="h2";}
@@ -2061,6 +2387,12 @@ app.addEventListener("click",async e=>{
   case "formyes": S.pendingForm=false;formStart();break;
   case "formno":  S.pendingForm=false;lastScreen=null;render();
    say("ठीक है। जब चाहें, कार्ड पर बोलकर अर्जी भरिए दबा दीजिए।");break;
+  case "ftype": if(S.F){S.F.phase="fallback";lastScreen=null;render();
+   say("ठीक है। नीचे लिखकर बता दीजिए।");}break;
+  case "fvoice": if(S.F){S.F.phase="ask";S.F.tries=0;lastScreen=null;render();formAsk();}break;
+  case "pq": {const qa=PENSION_QA.find(q=>q.id===a1); if(qa){TTS.stop();answerPensionQ(qa);} break;}
+  case "demo": demoRun();break;
+  case "hidecheck": {const el=document.getElementById("setupcheck");if(el)el.hidden=true;break;}
   case "fyes": formConfirm(true);break;
   case "fno":  formConfirm(false);break;
   case "fpick": {const f=fCur();if(!f)break;
@@ -2156,10 +2488,45 @@ try{
  document.head.appendChild(link);
 }catch(e){}
 
+/* ════ SETUP CHECK ════
+   "The app does not work" has four different causes and they need four
+   different fixes. Rather than fail silently, say which one it is, in English,
+   on screen, once, at the top. Nothing shows when everything is fine. */
+function setupCheck(){
+ const secure=window.isSecureContext||location.hostname==="localhost"||location.hostname==="127.0.0.1";
+ const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+ const bad=[];
+ if(location.protocol==="file:")
+  bad.push("Opened as a file. Chrome blocks the microphone on file:// — serve it over http://localhost (see README) and reload.");
+ else if(!secure)
+  bad.push("Not a secure origin. Use http://localhost:8080, not the machine's LAN address — Chrome blocks the mic on plain IP addresses.");
+ if(secure&&!gum) bad.push("This browser exposes no microphone API. Use Chrome or Edge.");
+ if(!ASR.supported) bad.push("No speech recognition in this browser — voice answers will not transcribe. Chrome or Edge have it; Firefox and Safari do not. Typing still works on every question.");
+ const vs=("speechSynthesis" in window)?(speechSynthesis.getVoices()||[]):[];
+ if(!("speechSynthesis" in window)) bad.push("This browser cannot speak. Use Chrome or Edge.");
+ else if(vs.length&&!vs.some(v=>/^hi/.test(v.lang||"")))
+  bad.push("No Hindi voice installed, so the spoken prompts will use the default voice. Chrome usually downloads one when online.");
+ const el=document.getElementById("setupcheck");
+ if(!el) return;
+ if(!bad.length){ el.hidden=true; return; }
+ el.hidden=false;
+ el.innerHTML='<strong>Setup check</strong><ul style="margin:6px 0 0;padding-left:18px">'
+  +bad.map(b=>'<li style="margin-bottom:4px">'+b.replace(/[<>]/g,"")+'</li>').join("")
+  +'</ul><button data-act="hidecheck" style="margin-top:8px;font:inherit;font-size:13px;'
+  +'padding:6px 12px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit">Dismiss</button>';
+}
+
+/* Prime on every early tap until speech is actually heard once. */
+["pointerdown","touchstart","keydown"].forEach(ev=>
+ window.addEventListener(ev,()=>TTS.prime(),{capture:true,passive:true}));
 TTS.init();
-DB.kvGet("seenIntro").then(v=>{ if(!v){ S.sc="intro"; render(); } }).catch(()=>{});
+DB.kvGet("seenIntro").then(v=>{ if(!v && !DEMO_URL){ S.sc="intro"; render(); } }).catch(()=>{});
 DB.available().then(ok=>{if(!ok)console.warn("IndexedDB unavailable — submissions cannot be made durable");});
 render();
+setupCheck();
+if("speechSynthesis" in window) speechSynthesis.addEventListener
+ ? speechSynthesis.addEventListener("voiceschanged",setupCheck) : null;
+if(DEMO_URL) setTimeout(demoRun,400);   // ?demo=1 — straight to the full result
 </script>
 </body>
 </html>
